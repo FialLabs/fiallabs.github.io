@@ -72,9 +72,12 @@
             (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var android = /Android/.test(ua);
 
-  if (ios && !IOS_EN_LIGNE) {
+  // Tant que la fiche App Store n'existe pas, personne ne doit voir le bouton :
+  // ni l'iPhone, ni un ordinateur, ni un visiteur sur une tablette Android.
+  if (!IOS_EN_LIGNE) {
     document.getElementById("ios").hidden = true;
     document.getElementById("bientot").hidden = false;
+    if (android) { location.replace(document.getElementById("android").href); }
     return;
   }
 
