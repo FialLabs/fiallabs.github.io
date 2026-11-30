@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'Accord — télécharger</title>
+<meta name="description" content="L'Accord : quel vin avec votre plat ? Les accords d'Elixir-Vin, livrés chez vous. Sur Google Play et sur l'App Store.">
+<link rel="canonical" href="https://fiallabs.github.io/laccord/">
+<style>
+  :root{
+    --creme:#faf8ef; --olive:#4a4b30; --texte:#6f6c56; --doux:#7a775f;
+    --bord:#d8d4ba;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--creme); color:var(--texte);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    display:flex; align-items:center; justify-content:center;
+    min-height:100vh; padding:32px 16px; line-height:1.5;
+  }
+  main{max-width:34rem;text-align:center}
+  h1{
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    color:var(--olive); font-size:2.6rem; margin:0 0 .4rem; font-weight:600;
+    letter-spacing:.01em;
+  }
+  p.accroche{margin:0 0 2rem; font-size:1.1rem}
+  .boutiques{display:flex; flex-direction:column; gap:.8rem; align-items:stretch}
+  a.bouton{
+    display:block; padding:.95rem 1.2rem; border-radius:12px;
+    background:var(--olive); color:var(--creme); text-decoration:none;
+    font-size:1.05rem; font-weight:600;
+  }
+  a.bouton.second{background:transparent; color:var(--olive); border:2px solid var(--olive)}
+  p.bientot{
+    margin:.8rem 0 0; padding:.95rem 1.2rem; border-radius:12px;
+    border:2px dashed var(--bord); color:var(--doux); font-size:1rem;
+  }
+  footer{margin-top:2.4rem; font-size:.85rem; color:var(--doux)}
+  footer a{color:var(--doux)}
+  footer p{margin:.4rem 0}
+  @media (prefers-color-scheme: dark){
+    :root{--creme:#1b1a12; --texte:#cfcbb3; --olive:#bcbb8e; --doux:#8d8a74; --bord:#3a382a}
+    a.bouton{color:#1b1a12}
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>L&rsquo;Accord</h1>
+  <p class="accroche">Quel vin avec votre plat&nbsp;? Les accords d&rsquo;Elixir-Vin, livr&eacute;s chez vous.</p>
+  <div class="boutiques">
+    <a class="bouton" id="android" href="https://play.google.com/store/apps/details?id=com.fiallabs.elixirvin">T&eacute;l&eacute;charger sur Google&nbsp;Play</a>
+    <a class="bouton second" id="ios" href="https://apps.apple.com/app/id6832668886">T&eacute;l&eacute;charger sur l&rsquo;App&nbsp;Store</a>
+  </div>
+  <p class="bientot" id="bientot" hidden>Bient&ocirc;t sur l&rsquo;App&nbsp;Store. En attendant, l&rsquo;application est disponible sur Android.</p>
+  <footer>
+    <p>&Eacute;dit&eacute; par Elixir-Vin &mdash; <a href="https://fiallabs.github.io/laccord-privacy/">Politique de confidentialit&eacute;</a></p>
+    <p>L&rsquo;abus d&rsquo;alcool est dangereux pour la sant&eacute;, &agrave; consommer avec mod&eacute;ration.<br>La vente d&rsquo;alcool aux mineurs est interdite.</p>
+  </footer>
+</main>
+<script>
+(function () {
+  // Passer à true le jour où L'Accord est en ligne sur l'App Store.
+  // Tant que c'est false, un iPhone qui scanne le QR « les deux » voit la page
+  // au lieu d'être envoyé sur une fiche App Store qui n'existe pas encore.
+  var IOS_EN_LIGNE = false;
+
+  var ua = navigator.userAgent || "";
+  var ios = /iPad|iPhone|iPod/.test(ua) ||
+            (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+
+  if (ios && !IOS_EN_LIGNE) {
+    document.getElementById("ios").hidden = true;
+    document.getElementById("bientot").hidden = false;
+    return;
+  }
+
+  var cible = ios ? document.getElementById("ios").href
+            : android ? document.getElementById("android").href
+            : null;
+  if (cible) { location.replace(cible); }
+})();
+</script>
+</body>
+</html>
