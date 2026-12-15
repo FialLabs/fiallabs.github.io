@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roundkin — télécharger</title>
+<meta name="description" content="Roundkin : trouvez une table de jeu de société près de chez vous. Sur l'App Store et sur Google Play.">
+<link rel="canonical" href="https://fiallabs.github.io/roundkin/">
+<style>
+  :root{
+    --creme:#f7f0de; --brun:#90603c; --texte:#705c4a; --doux:#968470;
+    --encre:#2b2119;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--creme); color:var(--texte);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    display:flex; align-items:center; justify-content:center;
+    min-height:100vh; padding:32px 16px; line-height:1.5;
+  }
+  main{max-width:34rem;text-align:center}
+  h1{
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    color:var(--brun); font-size:2.6rem; margin:0 0 .4rem; font-weight:600;
+    letter-spacing:.01em;
+  }
+  p.accroche{margin:0 0 2rem; font-size:1.1rem}
+  .boutiques{display:flex; flex-direction:column; gap:.8rem; align-items:stretch}
+  a.bouton{
+    display:block; padding:.95rem 1.2rem; border-radius:12px;
+    background:var(--brun); color:var(--creme); text-decoration:none;
+    font-size:1.05rem; font-weight:600;
+  }
+  a.bouton.second{background:transparent; color:var(--brun); border:2px solid var(--brun)}
+  footer{margin-top:2.4rem; font-size:.85rem; color:var(--doux)}
+  footer a{color:var(--doux)}
+  @media (prefers-color-scheme: dark){
+    :root{--creme:#1b1612; --texte:#d8ccbb; --brun:#d79a68; --doux:#8d7d6b}
+    a.bouton{color:#1b1612}
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Roundkin</h1>
+  <p class="accroche">Une partie n’est jamais loin.</p>
+  <div class="boutiques">
+    <a class="bouton" id="ios" href="https://apps.apple.com/app/roundkin/id6832681842">Télécharger sur l’App Store</a>
+    <a class="bouton second" id="android" href="https://play.google.com/store/apps/details?id=com.roundkin.app">Télécharger sur Google Play</a>
+  </div>
+  <footer>Fial Labs — <a href="mailto:fiallabs@gmail.com">fiallabs@gmail.com</a></footer>
+</main>
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var ios = /iPad|iPhone|iPod/.test(ua) ||
+            (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  var cible = ios ? document.getElementById("ios").href
+            : android ? document.getElementById("android").href
+            : null;
+  if (cible) { location.replace(cible); }
+})();
+</script>
+</body>
+</html>
