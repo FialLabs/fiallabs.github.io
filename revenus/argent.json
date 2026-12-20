@@ -1,0 +1,33 @@
+{
+  "maj": "2026-12-20",
+  "note": "Source de verite des revenus et depenses reels de Fial Labs. Chaque ligne porte sa date de releve et sa source. Un chiffre non reverifie depuis plus de 30 jours est affiche comme perime.",
+  "taux": { "USD_EUR": 0.92, "note_taux": "taux indicatif pose a la main, a revoir au releve suivant" },
+  "chantiers": [
+    { "id": "apps",    "nom": "Applications",       "source": "AdMob + Play Console",       "modele": "pub + achats integres" },
+    { "id": "kdp",     "nom": "KDP (livres)",       "source": "KDP Reports",                "modele": "ventes + pages lues" },
+    { "id": "musique", "nom": "Musique",            "source": "DistroKid + Spotify Artists", "modele": "streaming" },
+    { "id": "youtube", "nom": "YouTube",            "source": "YouTube Studio",             "modele": "monetisation (non atteinte)" }
+  ],
+  "releves": [
+    { "date": "2026-12-20", "chantier": "kdp", "poste": "recettes", "montant": 12.81, "devise": "EUR",
+      "detail": "decembre en cours : 6 commandes, 1419 pages KENP",
+      "source": "KDP Reports", "verifie": false,
+      "reserve": "repris de la seance du 20/12, pas reverifie dans la console depuis" },
+    { "date": "2026-12-20", "chantier": "kdp", "poste": "depenses", "montant": 51.67, "devise": "USD",
+      "detail": "Amazon Ads, depense cumulee",
+      "source": "Amazon Ads", "verifie": false,
+      "reserve": "repris de la seance du 20/12, pas reverifie" },
+    { "date": "2026-12-20", "chantier": "kdp", "poste": "info", "montant": 10.47, "devise": "USD",
+      "detail": "ventes attribuees a Amazon Ads (deja comprises dans les recettes KDP, ne pas additionner)",
+      "source": "Amazon Ads", "verifie": false,
+      "reserve": "repris de la seance du 20/12" }
+  ],
+  "seuils": [
+    { "id": "yt-monet", "nom": "Monetisation YouTube", "quoi": "1000 abonnes ET 4000 h vues sur 12 mois, ou 10 M vues de Shorts sur 90 j",
+      "note": "chaque chaine doit l'atteindre seule ; a partir du 01/02/2027 les nouveaux candidats passent a 8000 h ou 20 M vues" },
+    { "id": "spotify",  "nom": "Redevances Spotify",   "quoi": "1000 ecoutes par titre sur 12 mois glissants, plus un minimum d'auditeurs uniques non publie",
+      "note": "le seuil est PAR TITRE : multiplier les sorties eloigne chaque titre du seuil" },
+    { "id": "kenp",     "nom": "Page lue KDP",         "quoi": "environ 0,0045 $ la page KENP",
+      "note": "un livre de 300 pages lu en entier rapporte environ 1,35 $" }
+  ]
+}

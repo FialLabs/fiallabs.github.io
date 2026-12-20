@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fial Labs — Compteur de revenus</title>
+<style>
+  :root{
+    --fond:#0e1116; --carte:#171b22; --bord:#242a33;
+    --texte:#e8ecf2; --doux:#9aa4b2; --faible:#6b7483;
+    --vert:#5fd39a; --rouge:#f08a7a; --ambre:#e8b864;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fond);color:var(--texte);
+       font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+       padding:20px 16px 48px;max-width:760px;margin-inline:auto}
+  h1{font-size:19px;font-weight:600;margin:0 0 2px}
+  .maj{color:var(--faible);font-size:13px;margin-bottom:22px}
+  .bilan{background:var(--carte);border:1px solid var(--bord);border-radius:16px;
+         padding:18px 20px;margin-bottom:12px}
+  .bilan .etiq{color:var(--doux);font-size:13px;letter-spacing:.3px}
+  .bilan .gros{font-size:38px;font-weight:700;letter-spacing:-1px;margin:4px 0 2px;
+               font-variant-numeric:tabular-nums}
+  .bilan .sous{color:var(--faible);font-size:13px}
+  .vert{color:var(--vert)} .rouge{color:var(--rouge)} .ambre{color:var(--ambre)}
+  h2{font-size:13px;font-weight:600;color:var(--doux);letter-spacing:.6px;
+     text-transform:uppercase;margin:26px 0 8px}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--bord);font-size:14px}
+  th{color:var(--faible);font-weight:500;font-size:12px}
+  th:first-child,td:first-child{text-align:left}
+  td.nom{font-weight:500}
+  .meta{color:var(--faible);font-size:12px;font-weight:400;display:block}
+  .seuil{background:var(--carte);border:1px solid var(--bord);border-radius:14px;
+         padding:13px 16px;margin-bottom:8px}
+  .seuil .t{font-size:14px;font-weight:600;margin-bottom:2px}
+  .seuil .q{color:var(--doux);font-size:13px}
+  .seuil .n{color:var(--faible);font-size:12px;margin-top:5px}
+  .barre{height:6px;background:var(--bord);border-radius:3px;margin-top:9px;overflow:hidden}
+  .barre i{display:block;height:100%;background:var(--vert);border-radius:3px}
+  .reserve{background:#1d1a12;border:1px solid #3a3118;border-radius:12px;
+           padding:12px 16px;margin-top:18px;font-size:13px;color:#d9c89a}
+  .reserve b{color:var(--ambre)}
+  .reserve ul{margin:6px 0 0;padding-left:18px}
+  footer{color:var(--faible);font-size:12px;margin-top:30px;line-height:1.7}
+</style>
+</head>
+<body>
+<h1>Compteur de revenus — Fial Labs</h1>
+<div class="maj" id="maj">Chargement…</div>
+<div id="corps"></div>
+<footer id="pied"></footer>
+
+<script>
+const eur = n => n.toLocaleString("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:2});
+const ent = n => n.toLocaleString("fr-FR");
+const jour = s => new Date(s).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+
+async function lire(u){ const r = await fetch(u + "?t=" + Date.now()); if(!r.ok) throw new Error(u+" : "+r.status); return r.json(); }
+
+(async () => {
+  const [a, yt] = await Promise.all([
+    lire("argent.json"),
+    lire("../youtube/stats.json").catch(() => null)
+  ]);
+
+  const tx = a.taux.USD_EUR;
+  const enEur = l => l.devise === "USD" ? l.montant * tx : l.montant;
+
+  // --- bilan par chantier (le poste "info" ne compte pas) ---
+  const par = {};
+  for (const c of a.chantiers) par[c.id] = { ...c, rec: 0, dep: 0, lignes: [] };
+  for (const l of a.releves) {
+    const c = par[l.chantier]; if (!c) continue;
+    c.lignes.push(l);
+    if (l.poste === "recettes") c.rec += enEur(l);
+    if (l.poste === "depenses") c.dep += enEur(l);
+  }
+  const rec = Object.values(par).reduce((s,c) => s + c.rec, 0);
+  const dep = Object.values(par).reduce((s,c) => s + c.dep, 0);
+  const net = rec - dep;
+
+  let h = "";
+  h += `<div class="bilan">
+      <div class="etiq">Net depuis le début</div>
+      <div class="gros ${net >= 0 ? "vert" : "rouge"}">${eur(net)}</div>
+      <div class="sous">${eur(rec)} encaissés · ${eur(dep)} dépensés</div>
+    </div>`;
+
+  h += `<h2>Par chantier</h2><table>
+    <tr><th>Chantier</th><th>Encaissé</th><th>Dépensé</th><th>Net</th></tr>`;
+  for (const c of Object.values(par)) {
+    const n = c.rec - c.dep;
+    const vide = !c.lignes.length;
+    h += `<tr><td class="nom">${c.nom}<span class="meta">${vide ? "aucun relevé" : c.source}</span></td>
+      <td>${vide ? "—" : eur(c.rec)}</td>
+      <td>${vide ? "—" : eur(c.dep)}</td>
+      <td class="${vide ? "" : n >= 0 ? "vert" : "rouge"}">${vide ? "—" : eur(n)}</td></tr>`;
+  }
+  h += `</table>`;
+
+  // --- audience YouTube et distance au seuil ---
+  if (yt && yt.chaines) {
+    h += `<h2>Audience YouTube</h2><table>
+      <tr><th>Chaîne</th><th>Vues</th><th>Abonnés</th><th>Reste</th></tr>`;
+    for (const c of yt.chaines) {
+      const reste = Math.max(0, 1000 - c.abonnes);
+      h += `<tr><td class="nom">${c.titre}<span class="meta">${c.videos} vidéo${c.videos > 1 ? "s" : ""}</span></td>
+        <td>${ent(c.vues)}</td><td>${ent(c.abonnes)}</td>
+        <td class="${reste ? "ambre" : "vert"}">${reste ? ent(reste) + " ab." : "seuil atteint"}</td></tr>`;
+    }
+    h += `</table>`;
+    const tot = yt.chaines.reduce((s,c) => s + c.abonnes, 0);
+    h += `<div class="seuil"><div class="t">Les trois chaînes réunies</div>
+      <div class="q">${ent(tot)} abonnés sur les 1 000 que chaque chaîne doit atteindre <strong>séparément</strong>.</div>
+      <div class="barre"><i style="width:${Math.min(100, tot/10)}%"></i></div>
+      <div class="n">Relevé automatique chaque heure depuis les pages publiques.</div></div>`;
+  }
+
+  // --- seuils des plateformes ---
+  h += `<h2>Ce qu'il faut franchir pour être payé</h2>`;
+  for (const s of a.seuils) {
+    h += `<div class="seuil"><div class="t">${s.nom}</div>
+      <div class="q">${s.quoi}</div><div class="n">${s.note}</div></div>`;
+  }
+
+  // --- reserves ---
+  const douteux = a.releves.filter(l => l.reserve);
+  if (douteux.length) {
+    h += `<div class="reserve"><b>Chiffres à revérifier dans les consoles</b><ul>` +
+      douteux.map(l => `<li>${l.detail} — ${l.reserve}</li>`).join("") + `</ul></div>`;
+  }
+
+  document.getElementById("corps").innerHTML = h;
+  document.getElementById("maj").textContent =
+    "Argent relevé le " + jour(a.maj) + (yt ? " · audience relevée le " + new Date(yt.releve).toLocaleString("fr-FR") : "");
+  document.getElementById("pied").innerHTML =
+    "Dollars convertis en euros au taux indicatif de " + tx + " posé à la main. " +
+    "Un chiffre n'entre ici qu'après avoir été lu dans sa console ; ceux qui portent une réserve n'ont pas encore été revérifiés.";
+})().catch(e => {
+  document.getElementById("maj").textContent = "Le relevé ne se charge pas : " + e.message;
+});
+</script>
+</body>
+</html>
