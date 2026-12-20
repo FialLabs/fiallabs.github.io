@@ -100,6 +100,21 @@ async function lire(u){ const r = await fetch(u + "?t=" + Date.now()); if(!r.ok)
   }
   h += `</table>`;
 
+  // --- detail des relevés, avec la periode de chacun ---
+  h += `<h2>Détail des relevés</h2><table>
+    <tr><th>Ligne</th><th>Période</th><th>Montant</th></tr>`;
+  for (const l of a.releves) {
+    const signe = l.poste === "depenses" ? "−" : l.poste === "info" ? "" : "+";
+    const cl = l.poste === "depenses" ? "rouge" : l.poste === "info" ? "" : "vert";
+    const m = l.devise === "USD"
+      ? l.montant.toLocaleString("fr-FR",{style:"currency",currency:"USD"})
+      : eur(l.montant);
+    h += `<tr><td class="nom">${(par[l.chantier]||{}).nom || l.chantier}<span class="meta">${l.detail}</span></td>
+      <td class="meta" style="text-align:right">${l.periode || "—"}</td>
+      <td class="${cl}">${signe}${m}</td></tr>`;
+  }
+  h += `</table>`;
+
   // --- audience YouTube et distance au seuil ---
   if (yt && yt.chaines) {
     h += `<h2>Audience YouTube</h2><table>
@@ -130,6 +145,11 @@ async function lire(u){ const r = await fetch(u + "?t=" + Date.now()); if(!r.ok)
   if (douteux.length) {
     h += `<div class="reserve"><b>Chiffres à revérifier dans les consoles</b><ul>` +
       douteux.map(l => `<li>${l.detail} — ${l.reserve}</li>`).join("") + `</ul></div>`;
+  }
+
+  if (a.a_faire && a.a_faire.length) {
+    h += `<h2>Ce qui manque au compteur</h2><div class="seuil">` +
+      a.a_faire.map(t => `<div class="q" style="margin:3px 0">· ${t}</div>`).join("") + `</div>`;
   }
 
   document.getElementById("corps").innerHTML = h;

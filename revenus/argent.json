@@ -1,26 +1,33 @@
 {
   "maj": "2026-12-20",
-  "note": "Source de verite des revenus et depenses reels de Fial Labs. Chaque ligne porte sa date de releve et sa source. Un chiffre non reverifie depuis plus de 30 jours est affiche comme perime.",
+  "note": "Source de verite des revenus et depenses reels de Fial Labs. Chaque ligne porte sa periode, sa date de releve et sa source.",
   "taux": { "USD_EUR": 0.92, "note_taux": "taux indicatif pose a la main, a revoir au releve suivant" },
   "chantiers": [
-    { "id": "apps",    "nom": "Applications",       "source": "AdMob + Play Console",       "modele": "pub + achats integres" },
-    { "id": "kdp",     "nom": "KDP (livres)",       "source": "KDP Reports",                "modele": "ventes + pages lues" },
-    { "id": "musique", "nom": "Musique",            "source": "DistroKid + Spotify Artists", "modele": "streaming" },
-    { "id": "youtube", "nom": "YouTube",            "source": "YouTube Studio",             "modele": "monetisation (non atteinte)" }
+    { "id": "kdp",     "nom": "KDP (livres)",  "source": "KDP Reports + Amazon Ads",    "modele": "ventes + pages lues" },
+    { "id": "musique", "nom": "Musique",       "source": "DistroKid",                   "modele": "streaming" },
+    { "id": "apps",    "nom": "Applications",  "source": "AdMob (non relevable)",       "modele": "pub + achats integres" },
+    { "id": "youtube", "nom": "YouTube",       "source": "YouTube Studio",              "modele": "monetisation (seuil non atteint)" }
   ],
   "releves": [
-    { "date": "2026-12-20", "chantier": "kdp", "poste": "recettes", "montant": 12.81, "devise": "EUR",
-      "detail": "decembre en cours : 6 commandes, 1419 pages KENP",
-      "source": "KDP Reports", "verifie": false,
-      "reserve": "repris de la seance du 20/12, pas reverifie dans la console depuis" },
-    { "date": "2026-12-20", "chantier": "kdp", "poste": "depenses", "montant": 51.67, "devise": "USD",
-      "detail": "Amazon Ads, depense cumulee",
-      "source": "Amazon Ads", "verifie": false,
-      "reserve": "repris de la seance du 20/12, pas reverifie" },
+    { "date": "2026-12-20", "chantier": "kdp", "poste": "recettes", "montant": 13.88, "devise": "EUR",
+      "periode": "decembre 2026, mois en cours",
+      "detail": "7 commandes, 1 560 pages KENP ; 12,36 EUR viennent des deux romances anglaises, 1,52 EUR des coloriages",
+      "source": "KDP Reports", "verifie": true },
+    { "date": "2026-12-20", "chantier": "kdp", "poste": "depenses", "montant": 55.50, "devise": "USD",
+      "periode": "duree de vie, depuis novembre 2026",
+      "detail": "Amazon Ads, 3 campagnes (romance US, Cozy Christmas US, Noel FR)",
+      "source": "Amazon Ads", "verifie": true,
+      "reserve": "depense cumulee depuis novembre, face a un seul mois de recettes : le net KDP affiche est donc plus noir que la realite d'un mois" },
     { "date": "2026-12-20", "chantier": "kdp", "poste": "info", "montant": 10.47, "devise": "USD",
-      "detail": "ventes attribuees a Amazon Ads (deja comprises dans les recettes KDP, ne pas additionner)",
-      "source": "Amazon Ads", "verifie": false,
-      "reserve": "repris de la seance du 20/12" }
+      "periode": "duree de vie",
+      "detail": "ventes attribuees a la pub, 4 achats, ROAS 0,19 (deja comprises dans les recettes KDP, ne pas additionner)",
+      "source": "Amazon Ads", "verifie": true,
+      "reserve": "les ventes attribuees ne comptent PAS les pages lues en Kindle Unlimited ; une partie des 1 560 pages vient sans doute de la pub, donc le vrai retour est meilleur que 0,19 sans qu'on puisse le chiffrer" },
+    { "date": "2026-12-20", "chantier": "musique", "poste": "recettes", "montant": 0.00, "devise": "USD",
+      "periode": "janvier 2013 a decembre 2026",
+      "detail": "aucun revenu encore verse ; les plateformes declarent avec 2 a 3 mois de retard",
+      "source": "DistroKid", "verifie": true,
+      "reserve": "aucune methode de paiement n'est encore configuree dans DistroKid : un revenu ne pourra pas etre retire tant que Gilles ne l'a pas posee lui-meme" }
   ],
   "seuils": [
     { "id": "yt-monet", "nom": "Monetisation YouTube", "quoi": "1000 abonnes ET 4000 h vues sur 12 mois, ou 10 M vues de Shorts sur 90 j",
@@ -28,6 +35,11 @@
     { "id": "spotify",  "nom": "Redevances Spotify",   "quoi": "1000 ecoutes par titre sur 12 mois glissants, plus un minimum d'auditeurs uniques non publie",
       "note": "le seuil est PAR TITRE : multiplier les sorties eloigne chaque titre du seuil" },
     { "id": "kenp",     "nom": "Page lue KDP",         "quoi": "environ 0,0045 $ la page KENP",
-      "note": "un livre de 300 pages lu en entier rapporte environ 1,35 $" }
+      "note": "les 1 560 pages de decembre valent environ 7 $ ; un livre de 300 pages lu en entier rapporte environ 1,35 $" }
+  ],
+  "a_faire": [
+    "AdMob : la console renvoie vers une page d'inscription depuis Chrome, quel que soit le compte essaye. A verifier avec Gilles : le compte AdMob existe-t-il, et sous quelle adresse ?",
+    "Recettes KDP cumulees depuis le debut, pour comparer a la depense de pub sur la meme periode",
+    "Profils Spotify de Luso et Flare, des la premiere sortie, pour le releve automatique des auditeurs"
   ]
 }
