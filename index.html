@@ -1,45 +1,236 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fial Labs</title>
-<meta name="description" content="Fial Labs — petit studio indépendant d'applications et de jeux mobiles.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css">
 <style>
-  :root { --bg: #fbfaf8; --fg: #1d1c1a; --muted: #6b6862; --line: #e4e1dc; --link: #1d1c1a; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #161514; --fg: #ece9e4; --muted: #9a968f; --line: #2c2a27; --link: #ece9e4; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg);
-         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 40rem; margin: 0 auto; padding: 4rem 1rem 3rem; }
-  h1 { font-size: 2rem; font-weight: 650; letter-spacing: -0.01em; margin: 0 0 .5rem; }
-  .lead { color: var(--muted); margin: 0 0 3rem; }
-  h2 { font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
-       color: var(--muted); margin: 0 0 .75rem; }
-  ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-  li { border-bottom: 1px solid var(--line); }
-  a { color: var(--link); text-decoration: none; display: block; padding: .75rem 0; }
-  a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
-  footer { margin-top: 3rem; color: var(--muted); font-size: .9rem; }
-  footer a { display: inline; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
-</style>
-</head>
-<body>
-<main>
-  <h1>Fial Labs</h1>
-  <p class="lead">Petit studio indépendant d'applications et de jeux mobiles, en France.</p>
+:root{
+  --fond:#121110; --fond2:#191816; --encre:#F0ECE4; --encre2:#9B948A;
+  --or:#C8A75E; --filet:#2E2B27;
+  --t:cubic-bezier(0.215,0.61,0.355,1);
+  --gap:20px; --marge:clamp(21px,3.2vw,42.7px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--fond);color:var(--encre);font-family:Inter,sans-serif;
+  font-weight:400;letter-spacing:-.01em;line-height:1.4;overflow-x:hidden;
+  overscroll-behavior:none;-webkit-font-smoothing:antialiased}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--or)}
 
-  <h2>Politiques de confidentialité</h2>
-  <ul>
-    <li><a href="/poffipop-privacy/">Poffi Pop</a></li>
-    <li><a href="/lettrine-privacy/">Lettrine</a></li>
-    <li><a href="/eclaireur-privacy/">Éclaireur</a></li>
-    <li><a href="/patiences-privacy/">Patiences</a></li>
-  </ul>
+header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;
+  justify-content:space-between;align-items:center;padding:22px var(--marge);
+  mix-blend-mode:difference}
+header .nom{font-size:13px;font-weight:600;letter-spacing:-.02em;color:#fff}
+nav{display:flex;gap:26px}
+nav a{color:#fff;text-decoration:none;font-family:'IBM Plex Mono',monospace;
+  font-size:10px;letter-spacing:.04em;text-transform:uppercase;opacity:.72;
+  transition:opacity 200ms var(--t)}
+nav a:hover{opacity:1}
+@media(max-width:760px){nav{display:none}}
 
-  <footer>Contact : <a href="mailto:fiallabs@gmail.com">fiallabs@gmail.com</a></footer>
-</main>
-</body>
-</html>
+section{min-height:100svh;display:flex;align-items:flex-end;position:relative;
+  overflow:hidden;padding:clamp(90px,14vh,170px) var(--marge) clamp(52px,8vh,104px);
+  border-top:1px solid var(--filet)}
+section:nth-of-type(even){background:var(--fond2)}
+section::before{content:"";position:absolute;top:0;left:var(--marge);width:64px;height:1px;
+  background:var(--or)}
+.fond{position:absolute;inset:-5% -2%;background-size:cover;background-position:center;
+  transform:scale(1.05);will-change:transform}
+.voile{position:absolute;inset:0;background:linear-gradient(to top,
+  rgba(18,17,16,.95) 0%,rgba(18,17,16,.74) 30%,rgba(18,17,16,.3) 62%,rgba(18,17,16,.5) 100%)}
+.dedans{position:relative;z-index:3;width:100%;max-width:1680px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);
+  align-items:end}
+@media(max-width:900px){.dedans{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+h1{font-size:max(4rem,12.5vw);font-weight:500;line-height:.9;letter-spacing:-.05em;
+  margin-left:-.05em}
+h2{font-size:max(2.1rem,5vw);font-weight:500;line-height:1.1;letter-spacing:-.05em;
+  margin-left:-.05em;margin-top:18px}
+.phrase{font-size:clamp(1rem,1.45vw,1.4rem);line-height:1.45;letter-spacing:-.02em;
+  margin-top:20px;max-width:23em}
+.menue{font-size:clamp(.8rem,.95vw,.92rem);line-height:1.65;color:var(--encre2);
+  margin-top:16px;max-width:30em}
+
+#ouverture{border-top:none;align-items:center}
+.sceau{position:absolute;right:-6vw;top:50%;transform:translateY(-50%);
+  height:112vh;color:#1C1A17;pointer-events:none;z-index:1}
+section .sceau2{position:absolute;pointer-events:none;z-index:1;color:#1A1815;
+  height:70vh;left:-9vw;bottom:-14vh;opacity:.85}
+section:nth-of-type(even) .sceau2{left:auto;right:-7vw;bottom:auto;top:-16vh;
+  transform:scaleX(-1);height:58vh}
+@media(max-width:900px){.sceau{height:66vh;right:-18vw;top:28%}}
+#ouverture::before{display:none}
+#ouverture .bloc{grid-column:1/span 8}
+@media(max-width:900px){#ouverture .bloc{grid-column:1/span 4}}
+
+.pole .tete{grid-column:1/span 5}
+.pole .liste{grid-column:7/span 6}
+@media(max-width:900px){.pole .tete,.pole .liste{grid-column:1/span 4}
+  .pole .liste{margin-top:38px}}
+.ligne{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;
+  padding:18px 0;border-top:1px solid var(--filet)}
+.ligne:last-child{border-bottom:1px solid var(--filet)}
+.quoi{font-size:clamp(1.02rem,1.45vw,1.25rem);font-weight:500;letter-spacing:-.025em}
+.det{font-size:.8rem;color:var(--encre2);margin-top:5px}
+.etat{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--or);white-space:nowrap}
+.etat.pas{color:#6A645C}
+
+#contact{background:var(--fond2);min-height:auto;padding-top:clamp(110px,16vh,190px)}
+#contact .gros{grid-column:1/span 7}
+#contact h2 a{color:var(--or);text-decoration:none;border-bottom:1px solid transparent;
+  transition:border-color 300ms var(--t)}
+#contact h2 a:hover{border-color:var(--or)}
+#legal{grid-column:11/span 2;font-size:.72rem;line-height:1.9;color:var(--encre2);
+  text-align:right}
+#legal a{display:block;color:var(--encre2);text-decoration:none;margin-top:8px;
+  border-bottom:1px solid var(--filet);padding-bottom:2px;
+  transition:color 200ms var(--t)}
+#legal a:hover{color:var(--encre)}
+#mentions{min-height:auto;padding:clamp(60px,9vh,110px) var(--marge);
+  background:var(--fond);border-top:1px solid var(--filet)}
+#mentions::before{display:none}
+#mentions .petit{grid-column:1/span 7;font-size:.68rem;line-height:1.9;color:#6E6960}
+#mentions .petit a{display:inline-block;margin-top:14px;color:var(--encre2);text-decoration:none;border-bottom:1px solid var(--filet);padding-bottom:2px;transition:color .3s var(--t),border-color .3s var(--t)}
+#mentions .petit a:hover{color:var(--or);border-color:var(--or)}
+#mentions .petit b{display:block;font-family:'IBM Plex Mono',monospace;font-size:9px;
+  letter-spacing:.04em;text-transform:uppercase;color:#8A8278;font-weight:400;
+  margin-bottom:10px}
+@media(max-width:900px){#mentions .petit{grid-column:1/span 4}}
+@media(max-width:900px){#contact .gros,#legal{grid-column:1/span 4}
+  #legal{margin-top:46px;text-align:left}}
+
+
+.vient{opacity:0;transform:translateY(18px);
+  transition:opacity 800ms var(--t),transform 800ms var(--t)}
+.vient.la{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}
+  .vient{opacity:1;transform:none}.fond{transform:none}}
+</style></head><body>
+
+<header>
+  <div class="nom">Fial Labs</div>
+  <nav><a href="#applications">Applications</a><a href="#son">Son</a>
+       <a href="#editions">Éditions</a><a href="#contact">Écrire</a></nav>
+</header>
+
+<section id="ouverture">
+  <svg class="sceau" viewBox="270 280 350 390" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"><path d="M 308.0 460.0 C 374.0 496.4 421.3 563.6 447.0 637.0"/><path d="M 447 637 L 447.0 470.0 C 447.4 408.2 432.6 316.8 510.0 307.0 C 547.8 301.6 579.7 329.6 589.0 363.0"/><path d="M 495 458 L 526 458"/></g></svg>
+  <div class="dedans">
+    <div class="bloc">
+      <h1 class="vient">Fial Labs</h1>
+      <p class="phrase vient">Une maison française indépendante qui conçoit des applications,
+        du son et des livres imprimés.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="pole" id="applications">
+  <div class="dedans">
+    <div class="tete">
+      <span class="mono vient">01 &mdash; Applications</span>
+      <h2 class="vient">Rien à donner<br>pour commencer.</h2>
+      <p class="phrase vient">Hors ligne, sans compte, sans publicité imposée.</p>
+    </div>
+    <div class="liste">
+        <div class="ligne vient"><div><div class="quoi">Roundkin</div>
+          <div class="det">Trouver une soirée jeux près de chez soi, ou en proposer une.</div></div><div class="etat">Disponible</div></div>
+        <div class="ligne vient"><div><div class="quoi">Cellier</div>
+          <div class="det">Un FreeCell dont chaque donne est vérifiée avant d'être proposée.</div></div><div class="etat">Disponible</div></div>
+        <div class="ligne vient"><div><div class="quoi">Lettrine</div>
+          <div class="det">Des mots croisés sans définitions, une grille par jour.</div></div><div class="etat">Disponible</div></div>
+    </div>
+  </div>
+</section>
+<section class="pole" id="son">
+  <div class="dedans">
+    <div class="tete">
+      <span class="mono vient">02 &mdash; Son</span>
+      <h2 class="vient">Écrit, composé<br>et produit ici.</h2>
+      <p class="phrase vient">Musique originale et films courts.</p>
+    </div>
+    <div class="liste">
+        <div class="ligne vient"><div><div class="quoi">Fial Labs Sound</div>
+          <div class="det">Musique originale, publiée sous son propre nom.</div></div><div class="etat">En catalogue</div></div>
+        <div class="ligne vient"><div><div class="quoi">Films courts</div>
+          <div class="det">Écriture, animation, montage et mixage, de bout en bout.</div></div><div class="etat">En catalogue</div></div>
+    </div>
+  </div>
+</section>
+<section class="pole" id="editions">
+  <div class="dedans">
+    <div class="tete">
+      <span class="mono vient">03 &mdash; Éditions</span>
+      <h2 class="vient">Pour la main<br>autant que pour l'œil.</h2>
+      <p class="phrase vient">Des ouvrages imprimés, dessinés motif par motif.</p>
+    </div>
+    <div class="liste">
+        <div class="ligne vient"><div><div class="quoi">Atelier Fial</div>
+          <div class="det">Cahiers à colorier.</div></div><div class="etat">En catalogue</div></div>
+        <div class="ligne vient"><div><div class="quoi">Bande dessinée</div>
+          <div class="det">Série en cours d'écriture.</div></div><div class="etat pas">En préparation</div></div>
+    </div>
+  </div>
+</section>
+<section class="pole" id="commande">
+  <div class="dedans">
+    <div class="tete">
+      <span class="mono vient">Sur commande</span>
+      <h2 class="vient">Des applications<br>faites pour d'autres.</h2>
+      <p class="phrase vient">La maison réalise aussi des applications pour des entreprises.</p>
+    </div>
+    <div class="liste">
+      <div class="ligne vient"><div><div class="quoi">L'Accord</div>
+        <div class="det">Application de commande pour Elixir-Vin : catalogue, compte client,
+          suivi de commande et notifications.</div></div>
+        <div class="etat">En service</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="dedans">
+    <div class="gros">
+      <span class="mono vient">Écrire</span>
+      <h2 class="vient"><a href="mailto:fiallabs@gmail.com">fiallabs@gmail.com</a></h2>
+    </div>
+    <div id="legal" class="vient">
+      <span class="mono">Fial Labs</span>
+      <a href="#mentions">Mentions légales</a>
+    </div>
+  </div>
+</section>
+
+<section id="mentions">
+  <div class="dedans">
+    <div class="petit">
+      <b>Mentions légales</b>
+      Éditeur : Gilles Fial, entrepreneur individuel &mdash; Fial Labs.
+      1531 route de Lahouarde, 32400 Lelin-Lapujolle, France.
+      Courriel : fiallabs@gmail.com &mdash; Téléphone : +33 6 58 01 16 65.
+      SIREN 133 225 417, immatriculée au Registre national des entreprises.
+      Directeur de la publication : Gilles Fial.
+      Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.
+      <a href="/politiques/">Politiques de confidentialité des applications</a>
+    </div>
+  </div>
+</section>
+
+<script>
+const obs=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){
+  setTimeout(()=>e.target.classList.add('la'),i*90);obs.unobserve(e.target);}}),{threshold:.14});
+document.querySelectorAll('.vient').forEach(n=>obs.observe(n));
+const fonds=[...document.querySelectorAll('.fond')];let tic=false;
+addEventListener('scroll',()=>{if(tic)return;tic=true;requestAnimationFrame(()=>{
+  for(const f of fonds){const r=f.parentElement.getBoundingClientRect();
+    if(r.bottom>-200&&r.top<innerHeight+200){
+      const p=(r.top+r.height/2-innerHeight/2)/innerHeight;
+      f.style.transform='scale(1.08) translate3d(0,'+(-p*44).toFixed(1)+'px,0)';}}
+  tic=false;});},{passive:true});
+</script></body></html>
