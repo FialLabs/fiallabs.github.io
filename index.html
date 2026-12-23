@@ -116,6 +116,9 @@ h2{font-size:max(2.1rem,5vw);font-weight:500;line-height:1.1;letter-spacing:-.04
   a.ligne:hover .det{color:var(--encre)}
   a.ligne:hover .etat .mot{opacity:0}
   a.ligne:hover .etat .ouvrir{opacity:1}
+  .pole:has(a.ligne[data-vue="roundkin"]:hover) .apercu[data-vue="roundkin"],
+  .pole:has(a.ligne[data-vue="cellier"]:hover) .apercu[data-vue="cellier"],
+  .pole:has(a.ligne[data-vue="lettrine"]:hover) .apercu[data-vue="lettrine"]{opacity:1}
 }
 .etat .mot{transition:opacity 200ms var(--t)}
 
@@ -155,6 +158,14 @@ h2{font-size:max(2.1rem,5vw);font-weight:500;line-height:1.1;letter-spacing:-.04
   #contact .gros,#legal{grid-column:1/span 4}
   #legal{margin-top:46px;text-align:left}}
 
+/* vignette au survol : elle arrive nette, detachee par un contour */
+.pole .tete{position:relative}
+.apercu{position:absolute;left:0;bottom:calc(100% + 40px);width:min(26vw,340px);
+  aspect-ratio:3/2;opacity:0;pointer-events:none;z-index:6;
+  outline:5px solid var(--pole-fond,var(--fond));outline-offset:0;
+  background-size:cover;background-position:center;image-rendering:auto}
+@media(max-width:1100px){.apercu{display:none}}
+
 /* le mouvement s'ajoute quand il est permis, il ne se retire pas */
 .vient{opacity:0}
 @media(prefers-reduced-motion:no-preference){
@@ -191,17 +202,20 @@ h2{font-size:max(2.1rem,5vw);font-weight:500;line-height:1.1;letter-spacing:-.04
       <span class="mono vient">01 &mdash; Applications</span>
       <h2 class="vient">Rien à donner<br>pour commencer.</h2>
       <p class="phrase vient">Hors ligne, sans compte, sans publicité imposée.</p>
+      <div class="apercu" data-vue="roundkin" style="background-image:url(/vignettes/roundkin.jpg)"></div>
+      <div class="apercu" data-vue="cellier" style="background-image:url(/vignettes/cellier.jpg)"></div>
+      <div class="apercu" data-vue="lettrine" style="background-image:url(/vignettes/lettrine.jpg)"></div>
     </div>
     <div class="liste">
-      <a class="ligne vient" href="https://play.google.com/store/apps/details?id=com.roundkin.app" target="_blank" rel="noopener">
+      <a class="ligne vient" href="https://play.google.com/store/apps/details?id=com.roundkin.app" target="_blank" rel="noopener" data-vue="roundkin">
         <div><div class="quoi">Roundkin</div>
         <div class="det">Trouver une soirée jeux près de chez soi, ou en proposer une.</div></div>
         <div class="etat"><span class="mot">Disponible</span><span class="ouvrir">Ouvrir &#8599;</span></div></a>
-      <a class="ligne vient" href="https://play.google.com/store/apps/details?id=com.fiallabs.freecell" target="_blank" rel="noopener">
+      <a class="ligne vient" href="https://play.google.com/store/apps/details?id=com.fiallabs.freecell" target="_blank" rel="noopener" data-vue="cellier">
         <div><div class="quoi">Cellier FreeCell</div>
         <div class="det">Chaque donne est résolue avant d'être proposée. Aucune n'est impossible.</div></div>
         <div class="etat"><span class="mot">Disponible</span><span class="ouvrir">Ouvrir &#8599;</span></div></a>
-      <a class="ligne vient" href="https://play.google.com/store/apps/details?id=com.fiallabs.lettrine" target="_blank" rel="noopener">
+      <a class="ligne vient" href="https://play.google.com/store/apps/details?id=com.fiallabs.lettrine" target="_blank" rel="noopener" data-vue="lettrine">
         <div><div class="quoi">Lettrine</div>
         <div class="det">Des mots croisés sans définitions. Les lettres se devinent par ce qui les entoure.</div></div>
         <div class="etat"><span class="mot">Disponible</span><span class="ouvrir">Ouvrir &#8599;</span></div></a>
