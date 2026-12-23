@@ -1,47 +1,71 @@
 <!doctype html>
 <html lang="fr">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fial Labs</title>
-<meta name="description" content="Politiques de confidentialité des applications Fial Labs.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Politiques de confidentialité — Fial Labs</title>
+<meta name="description" content="Ce que chaque application Fial Labs garde, et où.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css">
 <style>
-  :root { --bg: #fbfaf8; --fg: #1d1c1a; --muted: #6b6862; --line: #e4e1dc; --link: #1d1c1a; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #161514; --fg: #ece9e4; --muted: #9a968f; --line: #2c2a27; --link: #ece9e4; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg);
-         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 40rem; margin: 0 auto; padding: 4rem 1rem 3rem; }
-  h1 { font-size: 2rem; font-weight: 650; letter-spacing: -0.01em; margin: 0 0 .5rem; }
-  .lead { color: var(--muted); margin: 0 0 3rem; }
-  h2 { font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
-       color: var(--muted); margin: 0 0 .75rem; }
-  ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-  li { border-bottom: 1px solid var(--line); }
-  a { color: var(--link); text-decoration: none; display: block; padding: .75rem 0; }
-  a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
-  footer { margin-top: 3rem; color: var(--muted); font-size: .9rem; }
-  footer a { display: inline; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+:root{
+  --fond:#121110; --encre:#F0ECE4; --encre2:#9B948A;
+  --or:#C8A75E; --filet:#2E2B27;
+  --t:cubic-bezier(0.215,0.61,0.355,1);
+  --marge:clamp(21px,3.2vw,42.7px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fond);color:var(--encre);
+  font-family:Inter,sans-serif;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased}
+.dedans{max-width:980px;margin:0 auto;padding:clamp(72px,14vh,150px) var(--marge) 90px}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--or);display:block;margin-bottom:26px}
+h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:500;line-height:.95;
+  letter-spacing:-.045em;margin-left:-.04em;margin-bottom:20px}
+.phrase{color:var(--encre2);font-size:1.02rem;max-width:34rem;margin-bottom:58px}
+.liste{border-top:1px solid var(--filet)}
+.ligne{display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+  border-bottom:1px solid var(--filet);padding:21px 0;text-decoration:none;color:inherit;
+  transition:padding-left 400ms var(--t)}
+.ligne:hover{padding-left:12px}
+.quoi{font-size:1.22rem;font-weight:500;letter-spacing:-.015em;
+  transition:color 300ms var(--t)}
+.ligne:hover .quoi{color:var(--or)}
+.det{color:var(--encre2);font-size:.9rem;margin-top:4px}
+.fleche{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;
+  color:var(--encre2);text-transform:uppercase;white-space:nowrap;
+  transition:color 300ms var(--t)}
+.ligne:hover .fleche{color:var(--or)}
+.pied{margin-top:64px;color:#6E6960;font-size:.82rem;line-height:1.9}
+.pied a{color:var(--encre2);text-decoration:none;
+  border-bottom:1px solid var(--filet);padding-bottom:2px;
+  transition:color 300ms var(--t),border-color 300ms var(--t)}
+.pied a:hover{color:var(--or);border-color:var(--or)}
 </style>
-</head>
-<body>
-<main>
-  <h1>Fial Labs</h1>
-  <p class="lead">Ce que chaque application garde, et où. <a href="/">Retour au site</a></p>
 
-  <h2>Politiques de confidentialité</h2>
-  <ul>
-    <li><a href="/eclaireur-privacy/">Éclaireur</a></li>
-    <li><a href="/filature-privacy/">Filature Spider</a></li>
-    <li><a href="/lettrine-privacy/">Lettrine</a></li>
-    <li><a href="/palier-privacy/">Palier</a></li>
-    <li><a href="/patiences-privacy/">Patiences</a></li>
-    <li><a href="/verriere-privacy/">Verrière Sudoku</a></li>
-  </ul>
+<div class="dedans">
+  <span class="mono">Fial Labs</span>
+  <h1>Ce que chaque<br>application garde.</h1>
+  <p class="phrase">Aucune de ces applications ne demande de compte. Chaque page dit
+  ce qui reste sur l'appareil, ce qui n'en sort pas, et comment tout effacer.</p>
 
-  <footer>Contact : <a href="mailto:fiallabs@gmail.com">fiallabs@gmail.com</a></footer>
-</main>
-</body>
-</html>
+  <div class="liste">
+    <a class="ligne" href="/eclaireur-privacy/"><div><div class="quoi">Éclaireur</div>
+      <div class="det">Guide de survie hors ligne.</div></div><div class="fleche">Lire</div></a>
+    <a class="ligne" href="/filature-privacy/"><div><div class="quoi">Filature Spider</div>
+      <div class="det">La réussite Spider.</div></div><div class="fleche">Lire</div></a>
+    <a class="ligne" href="/lettrine-privacy/"><div><div class="quoi">Lettrine</div>
+      <div class="det">Des mots croisés sans définitions.</div></div><div class="fleche">Lire</div></a>
+    <a class="ligne" href="/palier-privacy/"><div><div class="quoi">Palier</div>
+      <div class="det">Des séances à faire chez soi.</div></div><div class="fleche">Lire</div></a>
+    <a class="ligne" href="/patiences-privacy/"><div><div class="quoi">Patiences</div>
+      <div class="det">Trois réussites réunies.</div></div><div class="fleche">Lire</div></a>
+    <a class="ligne" href="/verriere-privacy/"><div><div class="quoi">Verrière Sudoku</div>
+      <div class="det">Le sudoku, grille après grille.</div></div><div class="fleche">Lire</div></a>
+  </div>
+
+  <div class="pied">
+    <a href="/">Retour au site</a> &nbsp;·&nbsp; Une question : fiallabs@gmail.com
+  </div>
+</div>
