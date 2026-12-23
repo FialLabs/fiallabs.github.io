@@ -2,15 +2,16 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fial Labs</title>
+<meta name="description" content="Fial Labs — maison française indépendante. Applications, musique, livres.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css">
 <style>
 :root{
-  --fond:#121110; --fond2:#191816; --encre:#F0ECE4; --encre2:#9B948A;
+  --fond:#121110; --encre:#F0ECE4; --encre2:#9B948A; --sourd:#6E6960;
   --or:#C8A75E; --filet:#2E2B27;
   --t:cubic-bezier(0.215,0.61,0.355,1);
+  --sortie:cubic-bezier(0.23,1,0.32,1);
   --gap:20px; --marge:clamp(21px,3.2vw,42.7px);
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -18,7 +19,21 @@ html{scroll-behavior:smooth}
 body{background:var(--fond);color:var(--encre);font-family:Inter,sans-serif;
   font-weight:400;letter-spacing:-.01em;line-height:1.4;overflow-x:hidden;
   overscroll-behavior:none;-webkit-font-smoothing:antialiased}
-.mono{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;
+
+/* entrée de page : 250 ms d'opacité, rien d'autre */
+body{opacity:0;transition:opacity 250ms linear}
+body.prete{opacity:1}
+
+/* grain : saute en 2 pas, ne glisse pas */
+#grain{position:fixed;inset:-120px;z-index:40;pointer-events:none;opacity:.028;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23b)'/></svg>");
+  animation:bouge 1s steps(2) infinite}
+@keyframes bouge{
+  0%{transform:translate3d(0,0,0)} 20%{transform:translate3d(-28px,14px,0)}
+  40%{transform:translate3d(16px,-22px,0)} 60%{transform:translate3d(-12px,-8px,0)}
+  80%{transform:translate3d(24px,18px,0)} 100%{transform:translate3d(0,0,0)}}
+
+.mono{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.0975em;
   text-transform:uppercase;color:var(--or)}
 
 #voile{position:fixed;top:0;left:0;right:0;height:94px;z-index:29;pointer-events:none;
@@ -26,47 +41,51 @@ body{background:var(--fond);color:var(--encre);font-family:Inter,sans-serif;
 header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;
   justify-content:space-between;align-items:center;padding:22px var(--marge);
   mix-blend-mode:difference}
-header .nom{font-size:13px;font-weight:600;letter-spacing:-.02em;color:#fff}
-nav{display:flex;gap:26px}
+header .nom{font-size:13px;font-weight:500;letter-spacing:-.02em;color:#fff}
+nav{display:flex;gap:26px;pointer-events:auto}
 nav a{color:#fff;text-decoration:none;font-family:'IBM Plex Mono',monospace;
-  font-size:10px;letter-spacing:.04em;text-transform:uppercase;opacity:.72;
-  transition:opacity 200ms var(--t)}
-nav a:hover{opacity:1}
+  font-size:10px;letter-spacing:.0975em;text-transform:uppercase;opacity:.72;
+  position:relative;padding-bottom:3px;transition:opacity 200ms var(--t)}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:currentColor;transform:scaleX(0);transform-origin:right;
+  transition:transform 600ms var(--sortie)}
+@media(hover:hover) and (pointer:fine){
+  nav a:hover{opacity:1}
+  nav a:hover::after{transform:scaleX(1);transform-origin:left}
+}
 @media(max-width:760px){nav{display:none}}
 
 section{min-height:100svh;display:flex;align-items:flex-end;position:relative;
   overflow:hidden;padding:clamp(90px,14vh,170px) var(--marge) clamp(52px,8vh,104px);
-  border-top:1px solid var(--filet)}
-section:nth-of-type(even){background:var(--fond2)}
+  border-top:1px solid var(--filet);background:var(--pole-fond,var(--fond));
+  transition:background 800ms var(--t)}
 section::before{content:"";position:absolute;top:0;left:var(--marge);width:64px;height:1px;
   background:var(--or)}
-.fond{position:absolute;inset:-5% -2%;background-size:cover;background-position:center;
-  transform:scale(1.05);will-change:transform}
-.voile{position:absolute;inset:0;background:linear-gradient(to top,
-  rgba(18,17,16,.95) 0%,rgba(18,17,16,.74) 30%,rgba(18,17,16,.3) 62%,rgba(18,17,16,.5) 100%)}
 .dedans{position:relative;z-index:3;width:100%;max-width:1680px;margin:0 auto;
   display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);
   align-items:end}
 @media(max-width:900px){.dedans{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-h1{font-size:max(4rem,12.5vw);font-weight:500;line-height:.9;letter-spacing:-.05em;
+/* un thème par activité */
+#applications{--pole-fond:#141211}
+#son{--pole-fond:#101113}
+#editions{--pole-fond:#15120E}
+#commande{--pole-fond:#101314}
+#contact{--pole-fond:#0E0D0C}
+
+/* le poids baisse quand la taille monte */
+h1{font-size:max(4rem,12.5vw);font-weight:450;line-height:.9;letter-spacing:-.05em;
   margin-left:-.05em}
-h2{font-size:max(2.1rem,5vw);font-weight:500;line-height:1.1;letter-spacing:-.05em;
-  margin-left:-.05em;margin-top:18px}
+h2{font-size:max(2.1rem,5vw);font-weight:500;line-height:1.1;letter-spacing:-.045em;
+  margin-left:-.045em;margin-top:18px}
 .phrase{font-size:clamp(1rem,1.45vw,1.4rem);line-height:1.45;letter-spacing:-.02em;
   margin-top:20px;max-width:23em}
-.menue{font-size:clamp(.8rem,.95vw,.92rem);line-height:1.65;color:var(--encre2);
-  margin-top:16px;max-width:30em}
 
 #ouverture{border-top:none;align-items:center}
+#ouverture::before{display:none}
 .sceau{position:absolute;right:-6vw;top:50%;transform:translateY(-50%);
   height:112vh;color:#1C1A17;pointer-events:none;z-index:1}
-section .sceau2{position:absolute;pointer-events:none;z-index:1;color:#1A1815;
-  height:70vh;left:-9vw;bottom:-14vh;opacity:.85}
-section:nth-of-type(even) .sceau2{left:auto;right:-7vw;bottom:auto;top:-16vh;
-  transform:scaleX(-1);height:58vh}
 @media(max-width:900px){.sceau{height:66vh;right:-18vw;top:28%}}
-#ouverture::before{display:none}
 #ouverture .bloc{grid-column:1/span 8}
 @media(max-width:900px){#ouverture .bloc{grid-column:1/span 4}}
 
@@ -74,47 +93,80 @@ section:nth-of-type(even) .sceau2{left:auto;right:-7vw;bottom:auto;top:-16vh;
 .pole .liste{grid-column:7/span 6}
 @media(max-width:900px){.pole .tete,.pole .liste{grid-column:1/span 4}
   .pole .liste{margin-top:38px}}
-.ligne{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;
-  padding:18px 0;border-top:1px solid var(--filet)}
-.ligne:last-child{border-bottom:1px solid var(--filet)}
-.quoi{font-size:clamp(1.02rem,1.45vw,1.25rem);font-weight:500;letter-spacing:-.025em}
-.det{font-size:.8rem;color:var(--encre2);margin-top:5px}
-.etat{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.04em;
-  text-transform:uppercase;color:var(--or);white-space:nowrap}
-.etat.pas{color:#6A645C}
 
-#contact{background:var(--fond2);min-height:auto;padding-top:clamp(110px,16vh,190px)}
+/* les filets se chevauchent : jamais deux traits côte à côte */
+.ligne{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;
+  padding:18px 0;border-top:1px solid var(--filet);border-bottom:1px solid transparent;
+  margin-top:-1px;color:inherit;text-decoration:none;position:relative;
+  transition:padding-left 500ms var(--sortie)}
+.ligne:first-child{margin-top:0}
+.liste .ligne:last-child{border-bottom-color:var(--filet)}
+.quoi{font-size:clamp(1.02rem,1.45vw,1.25rem);font-weight:500;letter-spacing:-.025em;
+  transition:color 300ms var(--t)}
+.det{font-size:.8rem;color:var(--encre2);margin-top:5px;transition:color 300ms var(--t)}
+.etat{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.0975em;
+  text-transform:uppercase;color:var(--or);white-space:nowrap;position:relative}
+.etat.pas{color:var(--sourd)}
+/* troisième champ : il change de contenu au survol, comme un (+) */
+.etat .ouvrir{position:absolute;right:0;top:0;opacity:0;white-space:nowrap;
+  transition:opacity 200ms var(--t)}
+@media(hover:hover) and (pointer:fine){
+  a.ligne:hover{padding-left:14px;border-bottom-color:var(--filet);z-index:2}
+  a.ligne:hover .quoi{color:var(--or)}
+  a.ligne:hover .det{color:var(--encre)}
+  a.ligne:hover .etat .mot{opacity:0}
+  a.ligne:hover .etat .ouvrir{opacity:1}
+}
+.etat .mot{transition:opacity 200ms var(--t)}
+
+#contact{min-height:auto;padding-top:clamp(110px,16vh,190px)}
 #contact .gros{grid-column:1/span 7}
-#contact h2 a{color:var(--or);text-decoration:none;border-bottom:1px solid transparent;
-  transition:border-color 300ms var(--t)}
-#contact h2 a:hover{border-color:var(--or)}
-#legal{grid-column:11/span 2;font-size:.72rem;line-height:1.9;color:var(--encre2);
+#contact h2 a{color:var(--or);text-decoration:underline;
+  text-decoration-color:transparent;text-decoration-thickness:2px;
+  text-underline-offset:.12em;transition:text-decoration-color 300ms var(--t)}
+@media(hover:hover) and (pointer:fine){
+  #contact h2 a:hover{text-decoration-color:var(--or)}
+}
+#legal{grid-column:10/span 3;font-size:.72rem;line-height:1.9;color:var(--encre2);
   text-align:right}
-#legal a{display:block;color:var(--encre2);text-decoration:none;margin-top:8px;
+#legal .ou{display:block;margin-top:14px;color:var(--sourd)}
+#legal a{display:inline-block;color:var(--encre2);text-decoration:none;margin-top:4px;
   border-bottom:1px solid var(--filet);padding-bottom:2px;
-  transition:color 200ms var(--t)}
-#legal a:hover{color:var(--encre)}
+  transition:color 300ms var(--t),border-color 300ms var(--t)}
+@media(hover:hover) and (pointer:fine){
+  #legal a:hover{color:var(--or);border-color:var(--or)}
+}
 #mentions{min-height:auto;padding:clamp(60px,9vh,110px) var(--marge);
   background:var(--fond);border-top:1px solid var(--filet)}
 #mentions::before{display:none}
-#mentions .petit{grid-column:1/span 7;font-size:.68rem;line-height:1.9;color:#6E6960}
-#mentions .petit a{display:inline-block;margin-top:14px;color:var(--encre2);text-decoration:none;border-bottom:1px solid var(--filet);padding-bottom:2px;transition:color .3s var(--t),border-color .3s var(--t)}
-#mentions .petit a:hover{color:var(--or);border-color:var(--or)}
+#mentions .petit{grid-column:1/span 7;font-size:.68rem;line-height:1.9;color:var(--sourd)}
 #mentions .petit b{display:block;font-family:'IBM Plex Mono',monospace;font-size:9px;
-  letter-spacing:.04em;text-transform:uppercase;color:#8A8278;font-weight:400;
+  letter-spacing:.0975em;text-transform:uppercase;color:#8A8278;font-weight:400;
   margin-bottom:10px}
-@media(max-width:900px){#mentions .petit{grid-column:1/span 4}}
-@media(max-width:900px){#contact .gros,#legal{grid-column:1/span 4}
+#mentions .petit a{display:inline-block;margin-top:14px;color:var(--encre2);
+  text-decoration:none;border-bottom:1px solid var(--filet);padding-bottom:2px;
+  transition:color 300ms var(--t),border-color 300ms var(--t)}
+@media(hover:hover) and (pointer:fine){
+  #mentions .petit a:hover{color:var(--or);border-color:var(--or)}
+}
+#mentions .date{grid-column:11/span 2;text-align:right;align-self:end}
+@media(max-width:900px){#mentions .petit,#mentions .date{grid-column:1/span 4}
+  #mentions .date{text-align:left;margin-top:28px}
+  #contact .gros,#legal{grid-column:1/span 4}
   #legal{margin-top:46px;text-align:left}}
 
-
-.vient{opacity:0;transform:translateY(18px);
-  transition:opacity 800ms var(--t),transform 800ms var(--t)}
+/* le mouvement s'ajoute quand il est permis, il ne se retire pas */
+.vient{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .vient{transform:translateY(.625rem);
+    transition:opacity 300ms cubic-bezier(.61,1,.88,1),transform 300ms var(--t)}
+  .ligne.vient{transform:translateY(2.5rem);
+    transition:opacity 500ms var(--t),transform 500ms var(--t)}
+}
 .vient.la{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}
-  .vient{opacity:1;transform:none}.fond{transform:none}}
 </style></head><body>
 
+<div id="grain"></div>
 <div id="voile"></div>
 <header>
   <div class="nom">Fial Labs</div>
@@ -133,7 +185,6 @@ section:nth-of-type(even) .sceau2{left:auto;right:-7vw;bottom:auto;top:-16vh;
   </div>
 </section>
 
-
 <section class="pole" id="applications">
   <div class="dedans">
     <div class="tete">
@@ -142,36 +193,51 @@ section:nth-of-type(even) .sceau2{left:auto;right:-7vw;bottom:auto;top:-16vh;
       <p class="phrase vient">Hors ligne, sans compte, sans publicité imposée.</p>
     </div>
     <div class="liste">
-        <div class="ligne vient"><div><div class="quoi">Roundkin</div>
-          <div class="det">Trouver une soirée jeux près de chez soi, ou en proposer une.</div></div><div class="etat">Disponible</div></div>
-        <div class="ligne vient"><div><div class="quoi">Cellier</div>
-          <div class="det">Un FreeCell dont chaque donne est vérifiée avant d'être proposée.</div></div><div class="etat">Disponible</div></div>
-        <div class="ligne vient"><div><div class="quoi">Lettrine</div>
-          <div class="det">Des mots croisés sans définitions, une grille par jour.</div></div><div class="etat">Disponible</div></div>
-        <div class="ligne vient"><div><div class="quoi">Poffi Pop</div>
-          <div class="det">Un jeu de bulles à faire éclater, par séries de couleurs.</div></div><div class="etat">Disponible</div></div>
-        <div class="ligne vient"><div><div class="quoi">Grenier</div>
-          <div class="det">Le solitaire Klondike, avec ses règles d'origine.</div></div><div class="etat pas">Bientôt</div></div>
-        <div class="ligne vient"><div><div class="quoi">Tuilerie</div>
-          <div class="det">Le mah-jong solitaire, tuile contre tuile.</div></div><div class="etat pas">Bientôt</div></div>
-</div>
+      <a class="ligne vient" href="https://play.google.com/store/apps/details?id=com.roundkin.app" target="_blank" rel="noopener">
+        <div><div class="quoi">Roundkin</div>
+        <div class="det">Trouver une soirée jeux près de chez soi, ou en proposer une.</div></div>
+        <div class="etat"><span class="mot">Disponible</span><span class="ouvrir">Ouvrir &#8599;</span></div></a>
+      <a class="ligne vient" href="https://play.google.com/store/apps/details?id=com.fiallabs.freecell" target="_blank" rel="noopener">
+        <div><div class="quoi">Cellier FreeCell</div>
+        <div class="det">Chaque donne est résolue avant d'être proposée. Aucune n'est impossible.</div></div>
+        <div class="etat"><span class="mot">Disponible</span><span class="ouvrir">Ouvrir &#8599;</span></div></a>
+      <a class="ligne vient" href="https://play.google.com/store/apps/details?id=com.fiallabs.lettrine" target="_blank" rel="noopener">
+        <div><div class="quoi">Lettrine</div>
+        <div class="det">Des mots croisés sans définitions. Les lettres se devinent par ce qui les entoure.</div></div>
+        <div class="etat"><span class="mot">Disponible</span><span class="ouvrir">Ouvrir &#8599;</span></div></a>
+      <a class="ligne vient" href="https://play.google.com/store/apps/details?id=com.fiallabs.poffipop" target="_blank" rel="noopener">
+        <div><div class="quoi">Poffi Pop</div>
+        <div class="det">Des bulles à faire éclater, pour le geste et pour le son.</div></div>
+        <div class="etat"><span class="mot">Disponible</span><span class="ouvrir">Ouvrir &#8599;</span></div></a>
+      <div class="ligne vient"><div><div class="quoi">Grenier</div>
+        <div class="det">Le solitaire Klondike, tel qu'il se joue avec un vrai jeu de cartes.</div></div>
+        <div class="etat pas">Bientôt</div></div>
+      <div class="ligne vient"><div><div class="quoi">Tuilerie</div>
+        <div class="det">Le mah-jong solitaire, tuile contre tuile.</div></div>
+        <div class="etat pas">Bientôt</div></div>
+    </div>
   </div>
 </section>
+
 <section class="pole" id="son">
   <div class="dedans">
     <div class="tete">
       <span class="mono vient">02 &mdash; Son</span>
       <h2 class="vient">Écrit, composé<br>et produit ici.</h2>
-      <p class="phrase vient">Deux répertoires, un même soin du détail.</p>
+      <p class="phrase vient">Deux noms d'artiste, un seul atelier.</p>
     </div>
     <div class="liste">
-        <div class="ligne vient"><div><div class="quoi">Luso Sound Studio</div>
-          <div class="det">Musique de racines portugaises. Album <i>Raízes</i>.</div></div><div class="etat">En catalogue</div></div>
-        <div class="ligne vient"><div><div class="quoi">Flare Sound Studio</div>
-          <div class="det">Pop et électronique, publiées par courts recueils.</div></div><div class="etat">En catalogue</div></div>
-</div>
+      <a class="ligne vient" href="https://www.youtube.com/@lusosoundstudio" target="_blank" rel="noopener">
+        <div><div class="quoi">Luso Sound Studio</div>
+        <div class="det">Musique de racines portugaises. Album <i>Raízes</i>.</div></div>
+        <div class="etat"><span class="mot">En catalogue</span><span class="ouvrir">Écouter &#8599;</span></div></a>
+      <div class="ligne vient"><div><div class="quoi">Flare Sound Studio</div>
+        <div class="det">Pop et électronique, publiées par courts recueils.</div></div>
+        <div class="etat">En catalogue</div></div>
+    </div>
   </div>
 </section>
+
 <section class="pole" id="editions">
   <div class="dedans">
     <div class="tete">
@@ -180,15 +246,19 @@ section:nth-of-type(even) .sceau2{left:auto;right:-7vw;bottom:auto;top:-16vh;
       <p class="phrase vient">Des ouvrages imprimés, dessinés motif par motif.</p>
     </div>
     <div class="liste">
-        <div class="ligne vient"><div><div class="quoi">Atelier Fial</div>
-          <div class="det">Cahiers à colorier et livres de jeux, en français et en anglais.</div></div><div class="etat">En catalogue</div></div>
-        <div class="ligne vient"><div><div class="quoi">Romans</div>
-          <div class="det">Fictions publiées en anglais, un titre après l'autre.</div></div><div class="etat">En catalogue</div></div>
-        <div class="ligne vient"><div><div class="quoi">Bande dessinée</div>
-          <div class="det">Série en cours d'écriture.</div></div><div class="etat pas">En préparation</div></div>
-</div>
+      <div class="ligne vient"><div><div class="quoi">Atelier Fial</div>
+        <div class="det">Cahiers à colorier et livres de jeux, en français et en anglais.</div></div>
+        <div class="etat">En catalogue</div></div>
+      <div class="ligne vient"><div><div class="quoi">Romans</div>
+        <div class="det">Fictions publiées en anglais, un titre après l'autre.</div></div>
+        <div class="etat">En catalogue</div></div>
+      <div class="ligne vient"><div><div class="quoi">Bande dessinée</div>
+        <div class="det">Série en cours d'écriture.</div></div>
+        <div class="etat pas">En préparation</div></div>
+    </div>
   </div>
 </section>
+
 <section class="pole" id="commande">
   <div class="dedans">
     <div class="tete">
@@ -197,10 +267,11 @@ section:nth-of-type(even) .sceau2{left:auto;right:-7vw;bottom:auto;top:-16vh;
       <p class="phrase vient">La maison réalise aussi des applications pour des entreprises.</p>
     </div>
     <div class="liste">
-      <div class="ligne vient"><div><div class="quoi">L'Accord</div>
+      <a class="ligne vient" href="https://play.google.com/store/apps/details?id=com.fiallabs.elixirvin" target="_blank" rel="noopener">
+        <div><div class="quoi">L'Accord</div>
         <div class="det">Application de commande pour Elixir-Vin : catalogue, compte client,
           suivi de commande et notifications.</div></div>
-        <div class="etat">En service</div></div>
+        <div class="etat"><span class="mot">En service</span><span class="ouvrir">Ouvrir &#8599;</span></div></a>
     </div>
   </div>
 </section>
@@ -213,6 +284,7 @@ section:nth-of-type(even) .sceau2{left:auto;right:-7vw;bottom:auto;top:-16vh;
     </div>
     <div id="legal" class="vient">
       <span class="mono">Fial Labs</span>
+      <span class="ou">Lelin-Lapujolle, Gers</span>
       <a href="#mentions">Mentions légales</a>
     </div>
   </div>
@@ -230,18 +302,13 @@ section:nth-of-type(even) .sceau2{left:auto;right:-7vw;bottom:auto;top:-16vh;
       Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.
       <a href="/politiques/">Politiques de confidentialité des applications</a>
     </div>
+    <div class="petit date"><span class="mono">&copy; 2026</span></div>
   </div>
 </section>
 
 <script>
+document.body.classList.add('prete');
 const obs=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){
   setTimeout(()=>e.target.classList.add('la'),i*90);obs.unobserve(e.target);}}),{threshold:.14});
 document.querySelectorAll('.vient').forEach(n=>obs.observe(n));
-const fonds=[...document.querySelectorAll('.fond')];let tic=false;
-addEventListener('scroll',()=>{if(tic)return;tic=true;requestAnimationFrame(()=>{
-  for(const f of fonds){const r=f.parentElement.getBoundingClientRect();
-    if(r.bottom>-200&&r.top<innerHeight+200){
-      const p=(r.top+r.height/2-innerHeight/2)/innerHeight;
-      f.style.transform='scale(1.08) translate3d(0,'+(-p*44).toFixed(1)+'px,0)';}}
-  tic=false;});},{passive:true});
 </script></body></html>
