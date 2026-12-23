@@ -82,6 +82,40 @@ h2{font-size:max(2.1rem,5vw);font-weight:500;line-height:1.1;letter-spacing:-.04
   margin-top:20px;max-width:23em}
 
 #ouverture{border-top:none;align-items:center}
+#ouverture .lueur{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;
+  transform:translate(-50%,-50%);pointer-events:none;z-index:0;
+  background:radial-gradient(circle at 62% 46%,rgba(200,167,94,.13) 0%,rgba(200,167,94,.045) 26%,transparent 58%);
+  opacity:0;animation:monte 2600ms var(--t) 420ms forwards}
+@keyframes monte{to{opacity:1}}
+.sceau path{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);stroke:#241F17}
+.trace .sceau path{animation:tire 1700ms cubic-bezier(.62,.03,.2,1) forwards,
+  braise 2600ms var(--t) forwards}
+.trace .sceau path:nth-child(2){animation-delay:260ms,260ms}
+.trace .sceau path:nth-child(3){animation-delay:1180ms,1180ms;
+  animation-duration:600ms,1800ms}
+@keyframes tire{to{stroke-dashoffset:0}}
+/* le trait s'allume en se tracant, puis retombe dans le decor */
+@keyframes braise{0%{stroke:#C8A75E}42%{stroke:#C8A75E}100%{stroke:#241F17}}
+.sceau{filter:drop-shadow(0 0 60px rgba(200,167,94,.16));transform-origin:50% 50%}
+/* il se trace petit et centre, puis grandit et se fond dans le decor */
+.trace .sceau{animation:eteint 2600ms var(--t) forwards,
+  ouvre 1500ms cubic-bezier(.5,0,.1,1) 1250ms forwards}
+@keyframes eteint{0%,42%{filter:drop-shadow(0 0 60px rgba(200,167,94,.22))}
+  100%{filter:drop-shadow(0 0 40px rgba(200,167,94,.05))}}
+@keyframes ouvre{
+  from{transform:translateY(-50%) translateX(-30vw) scale(.42)}
+  to{transform:translateY(-50%) translateX(0) scale(1)}}
+.trace .sceau{transform:translateY(-50%) translateX(-30vw) scale(.42)}
+@media(max-width:900px){
+  @keyframes ouvre{from{transform:translateY(-50%) translateX(-6vw) scale(.5)}
+    to{transform:translateY(-50%) translateX(0) scale(1)}}
+  .trace .sceau{transform:translateY(-50%) translateX(-6vw) scale(.5)}}
+@media(prefers-reduced-motion:reduce){.sceau path{stroke-dashoffset:0!important;animation:none!important}
+  #ouverture .lueur{opacity:1;animation:none}}
+#ouverture h1,#ouverture .phrase{opacity:0}
+.trace #ouverture h1{animation:leve 1100ms var(--sortie) 1500ms forwards}
+.trace #ouverture .phrase{animation:leve 1100ms var(--sortie) 1760ms forwards}
+@keyframes leve{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 #ouverture::before{display:none}
 .sceau{position:absolute;right:-6vw;top:50%;transform:translateY(-50%);
   height:112vh;color:#1C1A17;pointer-events:none;z-index:1}
@@ -186,11 +220,12 @@ h2{font-size:max(2.1rem,5vw);font-weight:500;line-height:1.1;letter-spacing:-.04
 </header>
 
 <section id="ouverture">
+  <div class="lueur"></div>
   <svg class="sceau" viewBox="270 280 350 390" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"><path d="M 308.0 460.0 C 374.0 496.4 421.3 563.6 447.0 637.0"/><path d="M 447 637 L 447.0 470.0 C 447.4 408.2 432.6 316.8 510.0 307.0 C 547.8 301.6 579.7 329.6 589.0 363.0"/><path d="M 495 458 L 526 458"/></g></svg>
   <div class="dedans">
     <div class="bloc">
-      <h1 class="vient">Fial Labs</h1>
-      <p class="phrase vient">Une maison française indépendante qui conçoit des applications,
+      <h1>Fial Labs</h1>
+      <p class="phrase">Une maison française indépendante qui conçoit des applications,
         du son et des livres.</p>
     </div>
   </div>
@@ -323,6 +358,9 @@ h2{font-size:max(2.1rem,5vw);font-weight:500;line-height:1.1;letter-spacing:-.04
 
 <script>
 document.body.classList.add('prete');
+(()=>{const ps=document.querySelectorAll('.sceau path');
+  ps.forEach(p=>p.style.setProperty('--l',Math.ceil(p.getTotalLength())));
+  requestAnimationFrame(()=>document.documentElement.classList.add('trace'));})();
 const obs=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){
   setTimeout(()=>e.target.classList.add('la'),i*90);obs.unobserve(e.target);}}),{threshold:.14});
 document.querySelectorAll('.vient').forEach(n=>obs.observe(n));
