@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cellier — Fial Labs</title>
 <meta name="description" content="Cellier FreeCell — chaque donne est résolue avant d'être proposée.">
+<link rel="icon" href="/vignettes/cellier-icone.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css">
@@ -11,7 +12,6 @@
   --fond:#13100E; --encre:#F0ECE4; --encre2:#9B948A; --sourd:#6E6960;
   --or:#C8A75E; --filet:#2E2B27;
   --t:cubic-bezier(0.215,0.61,0.355,1);
-  --sortie:cubic-bezier(0.23,1,0.32,1);
   --gap:20px; --marge:clamp(21px,3.2vw,42.7px);
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -55,21 +55,43 @@ h2{font-size:max(1.9rem,4.2vw);font-weight:500;line-height:1.1;letter-spacing:-.
 .corps{font-size:clamp(.92rem,1.08vw,1.04rem);line-height:1.68;color:var(--encre2);
   margin-top:18px;max-width:34em}
 .corps b{color:var(--encre);font-weight:400}
+
+/* OUVERTURE : l'icone posee comme un objet, pas comme un decor */
 #ouverture{border-top:none;align-items:center}
 #ouverture::before{display:none}
-#ouverture .bloc{grid-column:1/span 7}
-#ouverture .vue{position:absolute;right:0;top:0;bottom:0;width:46vw;
-  background-size:cover;background-position:center;opacity:.5;
-  mask-image:linear-gradient(to right,transparent 0%,#000 36%);
-  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 36%)}
-@media(max-width:900px){#ouverture .bloc{grid-column:1/span 4}
-  #ouverture .vue{width:100%;opacity:.22}}
+#ouverture .bloc{grid-column:1/span 6}
+#ouverture .objet{grid-column:8/span 4;display:flex;justify-content:center;
+  align-items:center}
+#ouverture .objet img{width:min(30vh,78%);height:auto;display:block;
+  border-radius:22.5%;
+  filter:drop-shadow(0 28px 60px rgba(0,0,0,.55)) drop-shadow(0 4px 12px rgba(0,0,0,.4));
+  opacity:0;transform:translateY(1.4rem) scale(.97)}
+@media(prefers-reduced-motion:no-preference){
+  #ouverture .objet img{transition:opacity 700ms var(--t),transform 700ms var(--t)}}
+body.prete #ouverture .objet img{opacity:1;transform:none;transition-delay:260ms}
+@media(max-width:900px){
+  #ouverture .bloc{grid-column:1/span 4;order:2}
+  #ouverture .objet{grid-column:1/span 4;order:1;justify-content:flex-start;
+    margin-bottom:28px}
+  #ouverture .objet img{width:124px}}
+
 .tete{grid-column:1/span 5}
 .part{grid-column:7/span 6}
 @media(max-width:900px){.tete,.part{grid-column:1/span 4}.part{margin-top:34px}}
-#vue2 .plein{grid-column:1/span 12;aspect-ratio:3/2;background-size:cover;
-  background-position:center;outline:5px solid var(--fond)}
-@media(max-width:900px){#vue2 .plein{grid-column:1/span 4}}
+
+/* LES ECRANS REELS */
+#vue2 .ecrans{grid-column:1/span 12;display:grid;gap:clamp(12px,2vw,30px);
+  grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+#vue2 .ecrans img{width:auto;max-width:100%;height:auto;
+  max-height:min(62svh,620px);display:block;margin:0 auto;border-radius:10px;
+  outline:1px solid var(--filet);outline-offset:-1px;
+  opacity:0;transform:translateY(2.5rem)}
+@media(prefers-reduced-motion:no-preference){
+  #vue2 .ecrans img{transition:opacity 500ms var(--t),transform 500ms var(--t)}}
+#vue2 .ecrans img.la{opacity:1;transform:none}
+#vue2 .legende{grid-column:1/span 12;margin-top:18px}
+@media(max-width:900px){#vue2 .ecrans,#vue2 .legende{grid-column:1/span 4}}
+
 .pas{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,2.6vw,46px);
   align-items:baseline;padding:16px 0;border-top:1px solid var(--filet);margin-top:-1px}
 .pas:last-child{border-bottom:1px solid var(--filet)}
@@ -111,12 +133,14 @@ h1.sort,h2.sort{opacity:1!important;transform:none!important}
 </header>
 
 <section id="ouverture">
-  <div class="vue" style="background-image:url(/vignettes/cellier.jpg)"></div>
   <div class="dedans">
     <div class="bloc">
       <span class="mono vient">Jeu — FreeCell</span>
       <h1>Cellier</h1>
       <p class="phrase vient">Aucune donne impossible.</p>
+    </div>
+    <div class="objet">
+      <img src="/vignettes/cellier-icone.png" alt="L'icône de Cellier" width="384" height="384">
     </div>
   </div>
 </section>
@@ -135,7 +159,12 @@ h1.sort,h2.sort{opacity:1!important;transform:none!important}
 
 <section id="vue2">
   <div class="dedans">
-    <div class="plein vient" style="background-image:url(/vignettes/cellier.jpg)"></div>
+    <div class="ecrans">
+      <img src="/vignettes/cellier-ecran1.jpg" alt="Un écran de Cellier" loading="lazy">
+      <img src="/vignettes/cellier-ecran2.jpg" alt="Un écran de Cellier" loading="lazy">
+      <img src="/vignettes/cellier-ecran3.jpg" alt="Un écran de Cellier" loading="lazy">
+    </div>
+    <div class="legende vient"><span class="mono">L'accueil, une donne en cours, la fin de partie</span></div>
   </div>
 </section>
 
@@ -175,7 +204,7 @@ h1.sort,h2.sort{opacity:1!important;transform:none!important}
 document.body.classList.add('prete');
 const obs=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){
   setTimeout(()=>e.target.classList.add('la'),i*90);obs.unobserve(e.target);}}),{threshold:.14});
-document.querySelectorAll('.vient').forEach(n=>obs.observe(n));
+document.querySelectorAll('.vient, #vue2 .ecrans img').forEach(n=>obs.observe(n));
 (()=>{
  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
  const PAS=16, DUREE=16;
