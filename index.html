@@ -180,11 +180,12 @@ h2{font-size:max(2.1rem,5vw);font-weight:500;line-height:1.1;letter-spacing:-.04
   display:flex;align-items:baseline;gap:9px;pointer-events:none;
   opacity:0;transition:opacity 500ms var(--t)}
 #compteur.vu{opacity:.82}
-#compteur .num{color:#fff;font-size:11px;position:relative;width:1.6em;height:1.2em;
+#compteur .num{color:#fff;font-size:11px;position:relative;width:1.5em;height:1.2em;
   overflow:hidden;display:inline-block}
 #compteur .num span{position:absolute;left:0;top:0;transition:transform 500ms var(--sortie),opacity 300ms var(--t)}
 #compteur .num span.part{transform:translateY(-110%);opacity:0}
 #compteur .num span.arrive{transform:translateY(110%);opacity:0;transition:none}
+#compteur .sur{color:#4A453D}
 #compteur .barre{width:clamp(32px,4vw,58px);height:1px;background:#4A453D;position:relative}
 #compteur .barre i{position:absolute;inset:0;background:var(--or);transform-origin:left;
   transform:scaleX(0);transition:transform 700ms var(--sortie)}
@@ -245,6 +246,25 @@ nav a.ici::after{transform:scaleX(1);transform-origin:left}
   background-size:cover;background-position:center;image-rendering:auto}
 @media(max-width:1100px){.apercu{display:none}}
 
+/* les filets se tracent au lieu d'apparaitre */
+@media(prefers-reduced-motion:no-preference){
+  .ligne,.regle{border-top-color:transparent}
+  .ligne::before,.regle::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;
+    background:var(--filet);transform:scaleX(0);transform-origin:left;
+    transition:transform 900ms var(--sortie)}
+  .ligne.la::before,.regle.la::before{transform:scaleX(1)}
+  .regle{position:relative}
+  .liste .ligne:last-child,.regle:last-child{border-bottom-color:transparent}
+  .liste .ligne:last-child::after,.regle:last-child::after{content:"";position:absolute;
+    left:0;right:0;bottom:-1px;height:1px;background:var(--filet);transform:scaleX(0);
+    transform-origin:left;transition:transform 900ms var(--sortie) 120ms}
+  .liste .ligne:last-child.la::after,.regle:last-child.la::after{transform:scaleX(1)}
+  @media(hover:hover) and (pointer:fine){
+    a.ligne:hover::before,a.ligne:hover::after{background:var(--filet)}}
+}
+/* pendant qu'un titre se resout, il garde exactement sa place */
+h1.sort,h2.sort{opacity:1!important;transform:none!important}
+
 /* le mouvement s'ajoute quand il est permis, il ne se retire pas */
 .vient{opacity:0}
 @media(prefers-reduced-motion:no-preference){
@@ -257,7 +277,7 @@ nav a.ici::after{transform:scaleX(1);transform-origin:left}
 </style></head><body>
 
 <div id="grain"></div>
-<div id="compteur"><span class="num"><span>00</span></span><span class="barre"><i></i></span><span class="ou">Fial Labs</span></div>
+<div id="compteur"><span class="num"><span>01</span></span><span class="sur">/ 07</span><span class="barre"><i></i></span><span class="ou">Fial Labs</span></div>
 <div id="voile"></div>
 <header>
   <div class="nom">Fial Labs</div>
@@ -446,13 +466,14 @@ document.querySelectorAll('.vient').forEach(n=>obs.observe(n));
  const c=document.getElementById('compteur'), num=c.querySelector('.num'),
        bar=c.querySelector('.barre i'), ou=c.querySelector('.ou');
  const secs=[...document.querySelectorAll('section')].filter(s=>s.id!=='mentions');
+ c.querySelector('.sur').textContent='/ '+String(secs.length).padStart(2,'0');
  const noms={ouverture:'Fial Labs',maison:'La maison',applications:'Applications',
              son:'Son',editions:'Éditions',commande:'Sur commande',contact:'Écrire'};
  let actuel=-1;
  const pose=(i)=>{
    if(i===actuel) return; actuel=i;
    c.classList.toggle('vu', i>0);
-   const t=String(i).padStart(2,'0');
+   const t=String(i+1).padStart(2,'0');
    const vieux=num.querySelector('span:not(.part)');
    if(vieux){vieux.classList.add('part'); setTimeout(()=>vieux.remove(),520);}
    const neuf=document.createElement('span'); neuf.textContent=t; neuf.className='arrive';
@@ -467,5 +488,39 @@ document.querySelectorAll('.vient').forEach(n=>obs.observe(n));
    if(e.isIntersecting) pose(secs.indexOf(e.target));});},
    {threshold:0, rootMargin:'0px 0px -62% 0px'});
  secs.forEach(s=>io.observe(s));
+})();
+
+/* Les titres se resolvent : 16 pas, lettres melangees DANS chaque mot,
+   donc la largeur ne bouge jamais. L'etiquette est posee avant, retiree apres. */
+(()=>{
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+ const PAS=16, DUREE=16;
+ const melange=(mot,part)=>{
+   const l=[...mot]; const garde=Math.floor(l.length*part);
+   const reste=l.slice(garde);
+   for(let i=reste.length-1;i>0;i--){const j=Math.random()*(i+1)|0;
+     [reste[i],reste[j]]=[reste[j],reste[i]];}
+   return l.slice(0,garde).concat(reste).join('');
+ };
+ const resous=(n)=>{
+   const vrai=n.innerHTML; const texte=n.textContent;
+   if(texte.trim().length<2||texte.length>90) return;
+   n.setAttribute('aria-label',texte);
+   const morceaux=vrai.split(/(<br\s*\/?>)/i);
+   n.classList.add('sort');
+   let pas=0;
+   const bat=setInterval(()=>{
+     pas++; const part=pas/PAS;
+     n.innerHTML=morceaux.map(m=>/<br/i.test(m)?m:
+       m.split(/(\s+)/).map(w=>/^\s+$/.test(w)?w:melange(w,part)).join('')).join('');
+     if(pas>=PAS){clearInterval(bat);n.innerHTML=vrai;
+       n.removeAttribute('aria-label');n.classList.remove('sort');}
+   },DUREE);
+ };
+ const io=new IntersectionObserver(es=>es.forEach(e=>{
+   if(e.isIntersecting){io.unobserve(e.target);
+     setTimeout(()=>resous(e.target), e.target.tagName==='H1'?1500:180);}}),
+   {threshold:.5});
+ document.querySelectorAll('#ouverture h1, .pole h2, #contact h2').forEach(n=>io.observe(n));
 })();
 </script></body></html>
