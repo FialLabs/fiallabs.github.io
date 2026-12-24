@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lettrine — Fial Labs</title>
+<meta name="description" content="Lettrine — un jeu de lettres lisible, exigeant, sans publicité imposée.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css">
+<style>
+:root{
+  --fond:#15120E; --encre:#F0ECE4; --encre2:#9B948A; --sourd:#6E6960;
+  --or:#C8A75E; --filet:#2E2B27;
+  --t:cubic-bezier(0.215,0.61,0.355,1);
+  --sortie:cubic-bezier(0.23,1,0.32,1);
+  --gap:20px; --marge:clamp(21px,3.2vw,42.7px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--fond);color:var(--encre);font-family:Inter,sans-serif;
+  font-weight:400;letter-spacing:-.01em;line-height:1.4;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;opacity:0;transition:opacity 250ms linear}
+body.prete{opacity:1}
+#grain{position:fixed;inset:-120px;z-index:40;pointer-events:none;opacity:.028;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23b)'/></svg>");
+  animation:bouge 1s steps(2) infinite}
+@keyframes bouge{0%{transform:translate3d(0,0,0)}20%{transform:translate3d(-28px,14px,0)}
+  40%{transform:translate3d(16px,-22px,0)}60%{transform:translate3d(-12px,-8px,0)}
+  80%{transform:translate3d(24px,18px,0)}100%{transform:translate3d(0,0,0)}}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.0975em;
+  text-transform:uppercase;color:var(--or)}
+#voile{position:fixed;top:0;left:0;right:0;height:94px;z-index:29;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(21,18,14,.94) 0%,rgba(21,18,14,.72) 46%,rgba(21,18,14,0) 100%)}
+header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;
+  justify-content:space-between;align-items:center;padding:22px var(--marge);
+  mix-blend-mode:difference}
+header a{color:#fff;text-decoration:none;font-size:13px;font-weight:500;letter-spacing:-.02em}
+header .retour{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:400;
+  letter-spacing:.0975em;text-transform:uppercase;opacity:.72;
+  transition:opacity 200ms var(--t)}
+@media(hover:hover) and (pointer:fine){header .retour:hover{opacity:1}}
+section{min-height:100svh;display:flex;align-items:flex-end;position:relative;
+  overflow:hidden;padding:clamp(90px,14vh,170px) var(--marge) clamp(52px,8vh,104px);
+  border-top:1px solid var(--filet)}
+section::before{content:"";position:absolute;top:0;left:var(--marge);width:64px;height:1px;
+  background:var(--or)}
+.dedans{position:relative;z-index:3;width:100%;max-width:1680px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:end}
+@media(max-width:900px){.dedans{grid-template-columns:repeat(4,minmax(0,1fr))}}
+h1{font-size:max(3.4rem,10vw);font-weight:450;line-height:.9;letter-spacing:-.05em;
+  margin-left:-.05em}
+h2{font-size:max(1.9rem,4.2vw);font-weight:500;line-height:1.1;letter-spacing:-.045em;
+  margin-left:-.045em;margin-top:18px}
+.phrase{font-size:clamp(1rem,1.45vw,1.4rem);line-height:1.45;letter-spacing:-.02em;
+  margin-top:20px;max-width:23em}
+.corps{font-size:clamp(.92rem,1.08vw,1.04rem);line-height:1.68;color:var(--encre2);
+  margin-top:18px;max-width:34em}
+.corps b{color:var(--encre);font-weight:400}
+#ouverture{border-top:none;align-items:center}
+#ouverture::before{display:none}
+#ouverture .bloc{grid-column:1/span 7}
+#ouverture .vue{position:absolute;right:0;top:0;bottom:0;width:46vw;
+  background-size:cover;background-position:center;opacity:.5;
+  mask-image:linear-gradient(to right,transparent 0%,#000 36%);
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 36%)}
+@media(max-width:900px){#ouverture .bloc{grid-column:1/span 4}
+  #ouverture .vue{width:100%;opacity:.22}}
+.tete{grid-column:1/span 5}
+.part{grid-column:7/span 6}
+@media(max-width:900px){.tete,.part{grid-column:1/span 4}.part{margin-top:34px}}
+#vue2 .plein{grid-column:1/span 12;aspect-ratio:3/2;background-size:cover;
+  background-position:center;outline:5px solid var(--fond)}
+@media(max-width:900px){#vue2 .plein{grid-column:1/span 4}}
+.pas{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,2.6vw,46px);
+  align-items:baseline;padding:16px 0;border-top:1px solid var(--filet);margin-top:-1px}
+.pas:last-child{border-bottom:1px solid var(--filet)}
+.pas .n{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.0975em;
+  color:var(--or);padding-top:.35em}
+.pas p{font-size:clamp(1rem,1.45vw,1.22rem);font-weight:450;letter-spacing:-.025em}
+.pas .d{display:block;font-size:clamp(.76rem,.88vw,.86rem);font-weight:400;
+  letter-spacing:-.01em;line-height:1.55;color:var(--encre2);margin-top:6px;max-width:40em}
+#ouvrir{min-height:auto;padding-top:clamp(110px,16vh,190px)}
+#ouvrir .gros{grid-column:1/span 8}
+#ouvrir h2 a{color:var(--or);text-decoration:underline;text-decoration-color:transparent;
+  text-decoration-thickness:2px;text-underline-offset:.12em;
+  transition:text-decoration-color 300ms var(--t)}
+@media(hover:hover) and (pointer:fine){#ouvrir h2 a:hover{text-decoration-color:var(--or)}}
+#ouvrir .autre{grid-column:10/span 3;text-align:right;font-size:.75rem;line-height:1.9;
+  color:var(--encre2)}
+#ouvrir .autre a{display:block;color:var(--encre2);text-decoration:none;margin-top:6px;
+  border-bottom:1px solid var(--filet);padding-bottom:2px;
+  transition:color 300ms var(--t),border-color 300ms var(--t)}
+@media(hover:hover) and (pointer:fine){
+  #ouvrir .autre a:hover{color:var(--or);border-color:var(--or)}}
+@media(max-width:900px){#ouvrir .gros,#ouvrir .autre{grid-column:1/span 4}
+  #ouvrir .autre{margin-top:40px;text-align:left}}
+.vient{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .vient{transform:translateY(.625rem);
+    transition:opacity 300ms cubic-bezier(.61,1,.88,1),transform 300ms var(--t)}
+  .pas.vient{transform:translateY(2.5rem);
+    transition:opacity 500ms var(--t),transform 500ms var(--t)}}
+.vient.la{opacity:1;transform:none}
+h1.sort,h2.sort{opacity:1!important;transform:none!important}
+</style></head><body>
+
+<div id="grain"></div>
+<div id="voile"></div>
+<header>
+  <a href="/">Fial Labs</a>
+  <a class="retour" href="/#applications">&#8592; Applications</a>
+</header>
+
+<section id="ouverture">
+  <div class="vue" style="background-image:url(/vignettes/lettrine.jpg)"></div>
+  <div class="dedans">
+    <div class="bloc">
+      <span class="mono vient">Jeu de lettres</span>
+      <h1>Lettrine</h1>
+      <p class="phrase vient">Lisible sans être simple.</p>
+    </div>
+  </div>
+</section>
+
+<section id="methode">
+  <div class="dedans">
+    <div class="tete">
+      <span class="mono vient">La méthode</span>
+      <h2 class="vient">L'interface s'efface,<br>la difficulté reste.</h2>
+    </div>
+    <div class="part vient">
+      <p class="corps">Les jeux de lettres confondent souvent deux choses : être facile à lire et être facile à résoudre. Ce sont deux axes distincts, et Lettrine les sépare.<br><br><b>Une grande typographie, des contrastes nets</b>, aucune icône à deviner : l'interface se lit sans effort, à tout âge.<br><br><b>La difficulté se choisit.</b> Le départ est simple à comprendre ; ce qui monte ensuite, c'est le contenu, pas la complication de l'écran.</p>
+    </div>
+  </div>
+</section>
+
+<section id="vue2">
+  <div class="dedans">
+    <div class="plein vient" style="background-image:url(/vignettes/lettrine.jpg)"></div>
+  </div>
+</section>
+
+<section id="sans">
+  <div class="dedans">
+    <div class="tete">
+      <span class="mono vient">Ce qu'elle ne fait pas</span>
+      <h2 class="vient">Aucune publicité<br>ne s'impose.</h2>
+    </div>
+    <div class="part">
+      <div class="pas vient"><span class="n">01</span>
+        <p>Rien ne s'interpose.<span class="d">Aucune annonce entre deux grilles, aucune coupure au milieu d'une partie.</span></p></div>
+      <div class="pas vient"><span class="n">02</span>
+        <p>Les indices se méritent ou se regardent.<span class="d">Trois indices par jour. Au-delà, le joueur choisit lui-même de regarder une annonce.</span></p></div>
+      <div class="pas vient"><span class="n">03</span>
+        <p>Aucun compte.<span class="d">La progression reste sur l'appareil. Rien n'est envoyé, rien n'est demandé.</span></p></div>
+
+    </div>
+  </div>
+</section>
+
+<section id="ouvrir">
+  <div class="dedans">
+    <div class="gros">
+      <span class="mono vient">Ouvrir</span>
+      <h2 class="vient"><a href="https://play.google.com/store/apps/details?id=com.fiallabs.lettrine" target="_blank" rel="noopener">Ouvrir la fiche</a></h2>
+    </div>
+    <div class="autre vient">
+      <span class="mono">Fial Labs</span>
+      <a href="/">Le site</a>
+      <a href="/politiques/">Confidentialité</a>
+    </div>
+  </div>
+</section>
+
+<script>
+document.body.classList.add('prete');
+const obs=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){
+  setTimeout(()=>e.target.classList.add('la'),i*90);obs.unobserve(e.target);}}),{threshold:.14});
+document.querySelectorAll('.vient').forEach(n=>obs.observe(n));
+(()=>{
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+ const PAS=16, DUREE=16;
+ const melange=(mot,part)=>{
+   const l=[...mot]; const garde=Math.floor(l.length*part); const reste=l.slice(garde);
+   for(let i=reste.length-1;i>0;i--){const j=Math.random()*(i+1)|0;
+     [reste[i],reste[j]]=[reste[j],reste[i]];}
+   return l.slice(0,garde).concat(reste).join('');
+ };
+ const resous=(n)=>{
+   const vrai=n.innerHTML, texte=n.textContent;
+   if(texte.trim().length<2||texte.length>90) return;
+   n.setAttribute('aria-label',texte);
+   const morceaux=vrai.split(/(<br\s*\/?>)/i); n.classList.add('sort');
+   let pas=0;
+   const bat=setInterval(()=>{
+     pas++; const part=pas/PAS;
+     n.innerHTML=morceaux.map(m=>/<br/i.test(m)?m:
+       m.split(/(\s+)/).map(w=>/^\s+$/.test(w)?w:melange(w,part)).join('')).join('');
+     if(pas>=PAS){clearInterval(bat);n.innerHTML=vrai;
+       n.removeAttribute('aria-label');n.classList.remove('sort');}
+   },DUREE);
+ };
+ const io=new IntersectionObserver(es=>es.forEach(e=>{
+   if(e.isIntersecting){io.unobserve(e.target);
+     setTimeout(()=>resous(e.target), e.target.tagName==='H1'?420:180);}}),{threshold:.5});
+ document.querySelectorAll('h1, h2').forEach(n=>io.observe(n));
+})();
+</script></body></html>
