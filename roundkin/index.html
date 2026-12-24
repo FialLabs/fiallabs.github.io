@@ -1,67 +1,207 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roundkin — télécharger</title>
-<meta name="description" content="Roundkin : trouvez une table de jeu de société près de chez vous. Sur l'App Store et sur Google Play.">
-<link rel="canonical" href="https://fiallabs.github.io/roundkin/">
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roundkin — Fial Labs</title>
+<meta name="description" content="Roundkin — trouver une soirée jeux près de chez soi, ou en proposer une.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css">
 <style>
-  :root{
-    --creme:#f7f0de; --brun:#90603c; --texte:#705c4a; --doux:#968470;
-    --encre:#2b2119;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--creme); color:var(--texte);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    display:flex; align-items:center; justify-content:center;
-    min-height:100vh; padding:32px 16px; line-height:1.5;
-  }
-  main{max-width:34rem;text-align:center}
-  h1{
-    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
-    color:var(--brun); font-size:2.6rem; margin:0 0 .4rem; font-weight:600;
-    letter-spacing:.01em;
-  }
-  p.accroche{margin:0 0 2rem; font-size:1.1rem}
-  .boutiques{display:flex; flex-direction:column; gap:.8rem; align-items:stretch}
-  a.bouton{
-    display:block; padding:.95rem 1.2rem; border-radius:12px;
-    background:var(--brun); color:var(--creme); text-decoration:none;
-    font-size:1.05rem; font-weight:600;
-  }
-  a.bouton.second{background:transparent; color:var(--brun); border:2px solid var(--brun)}
-  footer{margin-top:2.4rem; font-size:.85rem; color:var(--doux)}
-  footer a{color:var(--doux)}
-  @media (prefers-color-scheme: dark){
-    :root{--creme:#1b1612; --texte:#d8ccbb; --brun:#d79a68; --doux:#8d7d6b}
-    a.bouton{color:#1b1612}
-  }
-</style>
-</head>
-<body>
-<main>
-  <h1>Roundkin</h1>
-  <p class="accroche">Une partie n’est jamais loin.</p>
-  <div class="boutiques">
-    <a class="bouton" id="ios" href="https://apps.apple.com/app/roundkin/id6832681842">Télécharger sur l’App Store</a>
-    <a class="bouton second" id="android" href="https://play.google.com/store/apps/details?id=com.roundkin.app">Télécharger sur Google Play</a>
+:root{
+  --fond:#141211; --encre:#F0ECE4; --encre2:#9B948A; --sourd:#6E6960;
+  --or:#C8A75E; --filet:#2E2B27;
+  --t:cubic-bezier(0.215,0.61,0.355,1);
+  --sortie:cubic-bezier(0.23,1,0.32,1);
+  --gap:20px; --marge:clamp(21px,3.2vw,42.7px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--fond);color:var(--encre);font-family:Inter,sans-serif;
+  font-weight:400;letter-spacing:-.01em;line-height:1.4;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;opacity:0;transition:opacity 250ms linear}
+body.prete{opacity:1}
+#grain{position:fixed;inset:-120px;z-index:40;pointer-events:none;opacity:.028;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23b)'/></svg>");
+  animation:bouge 1s steps(2) infinite}
+@keyframes bouge{0%{transform:translate3d(0,0,0)}20%{transform:translate3d(-28px,14px,0)}
+  40%{transform:translate3d(16px,-22px,0)}60%{transform:translate3d(-12px,-8px,0)}
+  80%{transform:translate3d(24px,18px,0)}100%{transform:translate3d(0,0,0)}}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.0975em;
+  text-transform:uppercase;color:var(--or)}
+#voile{position:fixed;top:0;left:0;right:0;height:94px;z-index:29;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(20,18,17,.94) 0%,rgba(20,18,17,.72) 46%,rgba(20,18,17,0) 100%)}
+header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;
+  justify-content:space-between;align-items:center;padding:22px var(--marge);
+  mix-blend-mode:difference}
+header a{color:#fff;text-decoration:none;font-size:13px;font-weight:500;letter-spacing:-.02em}
+header .retour{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:400;
+  letter-spacing:.0975em;text-transform:uppercase;opacity:.72;
+  transition:opacity 200ms var(--t)}
+@media(hover:hover) and (pointer:fine){header .retour:hover{opacity:1}}
+section{min-height:100svh;display:flex;align-items:flex-end;position:relative;
+  overflow:hidden;padding:clamp(90px,14vh,170px) var(--marge) clamp(52px,8vh,104px);
+  border-top:1px solid var(--filet)}
+section::before{content:"";position:absolute;top:0;left:var(--marge);width:64px;height:1px;
+  background:var(--or)}
+.dedans{position:relative;z-index:3;width:100%;max-width:1680px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:end}
+@media(max-width:900px){.dedans{grid-template-columns:repeat(4,minmax(0,1fr))}}
+h1{font-size:max(3.4rem,10vw);font-weight:450;line-height:.9;letter-spacing:-.05em;
+  margin-left:-.05em}
+h2{font-size:max(1.9rem,4.2vw);font-weight:500;line-height:1.1;letter-spacing:-.045em;
+  margin-left:-.045em;margin-top:18px}
+.phrase{font-size:clamp(1rem,1.45vw,1.4rem);line-height:1.45;letter-spacing:-.02em;
+  margin-top:20px;max-width:23em}
+.corps{font-size:clamp(.92rem,1.08vw,1.04rem);line-height:1.68;color:var(--encre2);
+  margin-top:18px;max-width:34em}
+.corps b{color:var(--encre);font-weight:400}
+#ouverture{border-top:none;align-items:center}
+#ouverture::before{display:none}
+#ouverture .bloc{grid-column:1/span 7}
+#ouverture .vue{position:absolute;right:0;top:0;bottom:0;width:46vw;
+  background-size:cover;background-position:center;opacity:.5;
+  mask-image:linear-gradient(to right,transparent 0%,#000 36%);
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 36%)}
+@media(max-width:900px){#ouverture .bloc{grid-column:1/span 4}
+  #ouverture .vue{width:100%;opacity:.22}}
+.tete{grid-column:1/span 5}
+.part{grid-column:7/span 6}
+@media(max-width:900px){.tete,.part{grid-column:1/span 4}.part{margin-top:34px}}
+#vue2 .plein{grid-column:1/span 12;aspect-ratio:3/2;background-size:cover;
+  background-position:center;outline:5px solid var(--fond)}
+@media(max-width:900px){#vue2 .plein{grid-column:1/span 4}}
+.pas{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,2.6vw,46px);
+  align-items:baseline;padding:16px 0;border-top:1px solid var(--filet);margin-top:-1px}
+.pas:last-child{border-bottom:1px solid var(--filet)}
+.pas .n{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.0975em;
+  color:var(--or);padding-top:.35em}
+.pas p{font-size:clamp(1rem,1.45vw,1.22rem);font-weight:450;letter-spacing:-.025em}
+.pas .d{display:block;font-size:clamp(.76rem,.88vw,.86rem);font-weight:400;
+  letter-spacing:-.01em;line-height:1.55;color:var(--encre2);margin-top:6px;max-width:40em}
+#ouvrir{min-height:auto;padding-top:clamp(110px,16vh,190px)}
+#ouvrir .gros{grid-column:1/span 8}
+#ouvrir h2 a{color:var(--or);text-decoration:underline;text-decoration-color:transparent;
+  text-decoration-thickness:2px;text-underline-offset:.12em;
+  transition:text-decoration-color 300ms var(--t)}
+@media(hover:hover) and (pointer:fine){#ouvrir h2 a:hover{text-decoration-color:var(--or)}}
+#ouvrir .autre{grid-column:10/span 3;text-align:right;font-size:.75rem;line-height:1.9;
+  color:var(--encre2)}
+#ouvrir .autre a{display:block;color:var(--encre2);text-decoration:none;margin-top:6px;
+  border-bottom:1px solid var(--filet);padding-bottom:2px;
+  transition:color 300ms var(--t),border-color 300ms var(--t)}
+@media(hover:hover) and (pointer:fine){
+  #ouvrir .autre a:hover{color:var(--or);border-color:var(--or)}}
+@media(max-width:900px){#ouvrir .gros,#ouvrir .autre{grid-column:1/span 4}
+  #ouvrir .autre{margin-top:40px;text-align:left}}
+.vient{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .vient{transform:translateY(.625rem);
+    transition:opacity 300ms cubic-bezier(.61,1,.88,1),transform 300ms var(--t)}
+  .pas.vient{transform:translateY(2.5rem);
+    transition:opacity 500ms var(--t),transform 500ms var(--t)}}
+.vient.la{opacity:1;transform:none}
+h1.sort,h2.sort{opacity:1!important;transform:none!important}
+</style></head><body>
+
+<div id="grain"></div>
+<div id="voile"></div>
+<header>
+  <a href="/">Fial Labs</a>
+  <a class="retour" href="/#applications">&#8592; Applications</a>
+</header>
+
+<section id="ouverture">
+  <div class="vue" style="background-image:url(/vignettes/roundkin.jpg)"></div>
+  <div class="dedans">
+    <div class="bloc">
+      <span class="mono vient">Application</span>
+      <h1>Roundkin</h1>
+      <p class="phrase vient">Une partie n'est jamais loin.</p>
+    </div>
   </div>
-  <footer>Fial Labs — <a href="mailto:fiallabs@gmail.com">fiallabs@gmail.com</a></footer>
-</main>
+</section>
+
+<section id="methode">
+  <div class="dedans">
+    <div class="tete">
+      <span class="mono vient">La méthode</span>
+      <h2 class="vient">Se rencontrer,<br>sans mauvaise surprise.</h2>
+    </div>
+    <div class="part vient">
+      <p class="corps">Roundkin réunit ceux qui veulent jouer et ceux qui ouvrent leur table. On y trouve une soirée près de chez soi, ou l'on propose la sienne.<br><br><b>Les boutiques et les ludothèques y ont leur place.</b> Un lieu déclare ses horaires, ce qui se joue chez lui et ce qui s'y achète, et peut signaler une fermeture passagère. Chaque compte professionnel est vérifié avant d'être approuvé.<br><br><b>Aucune photographie de profil.</b> Les visages sont remplacés par des portraits dessinés par le programme : on se reconnaît à une table, pas sur un écran.</p>
+    </div>
+  </div>
+</section>
+
+<section id="vue2">
+  <div class="dedans">
+    <div class="plein vient" style="background-image:url(/vignettes/roundkin.jpg)"></div>
+  </div>
+</section>
+
+<section id="sans">
+  <div class="dedans">
+    <div class="tete">
+      <span class="mono vient">Ce qu'elle ne fait pas</span>
+      <h2 class="vient">Ni vitrine,<br>ni vitrier.</h2>
+    </div>
+    <div class="part">
+      <div class="pas vient"><span class="n">01</span>
+        <p>Aucune photo de profil.<span class="d">Les portraits sont composés par le programme. Rien de personnel n'est demandé pour s'inscrire.</span></p></div>
+      <div class="pas vient"><span class="n">02</span>
+        <p>Aucune publicité.<span class="d">L'application n'en affiche aucune, ni imposée, ni en récompense.</span></p></div>
+      <div class="pas vient"><span class="n">03</span>
+        <p>Réservée aux adultes.<span class="d">L'application fait se rencontrer des gens en vrai : elle est classée dix-huit ans sur les deux boutiques.</span></p></div>
+
+    </div>
+  </div>
+</section>
+
+<section id="ouvrir">
+  <div class="dedans">
+    <div class="gros">
+      <span class="mono vient">Ouvrir</span>
+      <h2 class="vient"><a href="https://play.google.com/store/apps/details?id=com.roundkin.app" target="_blank" rel="noopener">Ouvrir la fiche</a></h2>
+    </div>
+    <div class="autre vient">
+      <span class="mono">Fial Labs</span>
+      <a href="/">Le site</a>
+      <a href="/politiques/">Confidentialité</a>
+    </div>
+  </div>
+</section>
+
 <script>
-(function () {
-  var ua = navigator.userAgent || "";
-  var ios = /iPad|iPhone|iPod/.test(ua) ||
-            (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  var android = /Android/.test(ua);
-  var cible = ios ? document.getElementById("ios").href
-            : android ? document.getElementById("android").href
-            : null;
-  if (cible) { location.replace(cible); }
+document.body.classList.add('prete');
+const obs=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){
+  setTimeout(()=>e.target.classList.add('la'),i*90);obs.unobserve(e.target);}}),{threshold:.14});
+document.querySelectorAll('.vient').forEach(n=>obs.observe(n));
+(()=>{
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+ const PAS=16, DUREE=16;
+ const melange=(mot,part)=>{
+   const l=[...mot]; const garde=Math.floor(l.length*part); const reste=l.slice(garde);
+   for(let i=reste.length-1;i>0;i--){const j=Math.random()*(i+1)|0;
+     [reste[i],reste[j]]=[reste[j],reste[i]];}
+   return l.slice(0,garde).concat(reste).join('');
+ };
+ const resous=(n)=>{
+   const vrai=n.innerHTML, texte=n.textContent;
+   if(texte.trim().length<2||texte.length>90) return;
+   n.setAttribute('aria-label',texte);
+   const morceaux=vrai.split(/(<br\s*\/?>)/i); n.classList.add('sort');
+   let pas=0;
+   const bat=setInterval(()=>{
+     pas++; const part=pas/PAS;
+     n.innerHTML=morceaux.map(m=>/<br/i.test(m)?m:
+       m.split(/(\s+)/).map(w=>/^\s+$/.test(w)?w:melange(w,part)).join('')).join('');
+     if(pas>=PAS){clearInterval(bat);n.innerHTML=vrai;
+       n.removeAttribute('aria-label');n.classList.remove('sort');}
+   },DUREE);
+ };
+ const io=new IntersectionObserver(es=>es.forEach(e=>{
+   if(e.isIntersecting){io.unobserve(e.target);
+     setTimeout(()=>resous(e.target), e.target.tagName==='H1'?420:180);}}),{threshold:.5});
+ document.querySelectorAll('h1, h2').forEach(n=>io.observe(n));
 })();
-</script>
-</body>
-</html>
+</script></body></html>
