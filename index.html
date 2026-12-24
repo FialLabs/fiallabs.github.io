@@ -159,18 +159,18 @@ h2{font-size:max(2.1rem,5vw);font-weight:500;line-height:1.1;letter-spacing:-.04
 /* LA MAISON : les regles, en pleine largeur, un autre rythme */
 #maison{--pole-fond:#0F0E0D;align-items:center}
 #maison .tete{grid-column:1/span 12}
-#maison h2{max-width:14em;font-size:max(1.9rem,3.6vw)}
-.regles{grid-column:1/span 12;margin-top:clamp(26px,4vh,52px)}
+#maison h2{max-width:14em;font-size:max(1.6rem,2.9vw);margin-top:10px}
+.regles{grid-column:1/span 12;margin-top:clamp(18px,2.6vh,34px)}
 .regle{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,2.6vw,46px);
-  align-items:baseline;padding:clamp(13px,1.9vh,22px) 0;
+  align-items:baseline;padding:clamp(10px,1.35vh,16px) 0;
   border-top:1px solid var(--filet);margin-top:-1px}
 .regle:last-child{border-bottom:1px solid var(--filet)}
 .regle .n{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.0975em;
   color:var(--or);padding-top:.5em}
-.regle p{font-size:clamp(1rem,1.75vw,1.5rem);font-weight:450;line-height:1.25;
+.regle p{font-size:clamp(.97rem,1.5vw,1.3rem);font-weight:450;line-height:1.25;
   letter-spacing:-.035em;max-width:19em}
 .regle .pourquoi{display:block;font-size:clamp(.74rem,.85vw,.84rem);font-weight:400;
-  letter-spacing:-.01em;line-height:1.55;color:var(--encre2);margin-top:8px;max-width:40em}
+  letter-spacing:-.01em;line-height:1.5;color:var(--encre2);margin-top:6px;max-width:44em}
 @media(max-width:900px){#maison .tete,.regles{grid-column:1/span 4}}
 
 /* COMPTEUR : il vit au defilement */
@@ -297,9 +297,13 @@ nav a.ici::after{transform:scaleX(1);transform-origin:left}
         <span class="pourquoi">Toutes les applications partagent le même socle. Réparer une seule
         fois, au bon endroit, évite que le même défaut reparaisse dans la suivante.</span></p></div>
       <div class="regle vient"><span class="n">04</span>
-        <p>Ce qui est donné le reste.
-        <span class="pourquoi">Aucune fonction offerte n'est reprise plus tard. Aucune donnée ne
-        quitte l'appareil. Rien n'est demandé avant de jouer.</span></p></div>
+        <p>Quand cela compte vraiment, rien n'est demandé.
+        <span class="pourquoi">Le guide de secours fonctionne sans réseau, sans compte et sans
+        publicité. On ne monnaie pas une urgence. Ce qui est donné le reste.</span></p></div>
+      <div class="regle vient"><span class="n">05</span>
+        <p>Rien ne sort d'ici qui ne serve ici.
+        <span class="pourquoi">Les jeux sont joués, les livres lus, les morceaux écoutés. Ce qui
+        n'est pas repris pour soi n'est pas proposé aux autres.</span></p></div>
     </div>
   </div>
 </section>
