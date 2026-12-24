@@ -156,6 +156,51 @@ h2{font-size:max(2.1rem,5vw);font-weight:500;line-height:1.1;letter-spacing:-.04
 }
 .etat .mot{transition:opacity 200ms var(--t)}
 
+/* LA MAISON : les regles, en pleine largeur, un autre rythme */
+#maison{--pole-fond:#0F0E0D;align-items:center}
+#maison .tete{grid-column:1/span 12}
+#maison h2{max-width:14em;font-size:max(1.9rem,3.6vw)}
+.regles{grid-column:1/span 12;margin-top:clamp(26px,4vh,52px)}
+.regle{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,2.6vw,46px);
+  align-items:baseline;padding:clamp(13px,1.9vh,22px) 0;
+  border-top:1px solid var(--filet);margin-top:-1px}
+.regle:last-child{border-bottom:1px solid var(--filet)}
+.regle .n{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.0975em;
+  color:var(--or);padding-top:.5em}
+.regle p{font-size:clamp(1rem,1.75vw,1.5rem);font-weight:450;line-height:1.25;
+  letter-spacing:-.035em;max-width:19em}
+.regle .pourquoi{display:block;font-size:clamp(.74rem,.85vw,.84rem);font-weight:400;
+  letter-spacing:-.01em;line-height:1.55;color:var(--encre2);margin-top:8px;max-width:40em}
+@media(max-width:900px){#maison .tete,.regles{grid-column:1/span 4}}
+
+/* COMPTEUR : il vit au defilement */
+#compteur{position:fixed;left:var(--marge);bottom:clamp(22px,4vh,38px);z-index:28;
+  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.0975em;
+  text-transform:uppercase;color:var(--encre2);mix-blend-mode:difference;
+  display:flex;align-items:baseline;gap:9px;pointer-events:none;
+  opacity:0;transition:opacity 500ms var(--t)}
+#compteur.vu{opacity:.82}
+#compteur .num{color:#fff;font-size:11px;position:relative;width:1.6em;height:1.2em;
+  overflow:hidden;display:inline-block}
+#compteur .num span{position:absolute;left:0;top:0;transition:transform 500ms var(--sortie),opacity 300ms var(--t)}
+#compteur .num span.part{transform:translateY(-110%);opacity:0}
+#compteur .num span.arrive{transform:translateY(110%);opacity:0;transition:none}
+#compteur .barre{width:clamp(32px,4vw,58px);height:1px;background:#4A453D;position:relative}
+#compteur .barre i{position:absolute;inset:0;background:var(--or);transform-origin:left;
+  transform:scaleX(0);transition:transform 700ms var(--sortie)}
+@media(max-width:760px){#compteur{display:none}}
+
+/* NAVIGATION : le mot roule, son double arrive par le bas */
+nav a{overflow:hidden;height:1.15em;display:inline-flex;align-items:flex-start}
+nav a .roule{display:block;position:relative;transition:transform 400ms var(--sortie)}
+nav a .roule::after{content:attr(data-mot);position:absolute;left:0;top:100%;
+  white-space:nowrap}
+@media(hover:hover) and (pointer:fine){
+  nav a:hover .roule{transform:translateY(-100%)}
+}
+nav a.ici{opacity:1}
+nav a.ici::after{transform:scaleX(1);transform-origin:left}
+
 #contact{min-height:auto;padding-top:clamp(110px,16vh,190px)}
 #contact .gros{grid-column:1/span 7}
 #contact h2 a{color:var(--or);text-decoration:underline;
@@ -212,11 +257,12 @@ h2{font-size:max(2.1rem,5vw);font-weight:500;line-height:1.1;letter-spacing:-.04
 </style></head><body>
 
 <div id="grain"></div>
+<div id="compteur"><span class="num"><span>00</span></span><span class="barre"><i></i></span><span class="ou">Fial Labs</span></div>
 <div id="voile"></div>
 <header>
   <div class="nom">Fial Labs</div>
-  <nav><a href="#applications">Applications</a><a href="#son">Son</a>
-       <a href="#editions">Éditions</a><a href="#contact">Écrire</a></nav>
+  <nav><a href="#applications"><span class="roule" data-mot="Applications">Applications</span></a><a href="#son"><span class="roule" data-mot="Son">Son</span></a>
+       <a href="#editions"><span class="roule" data-mot="Éditions">Éditions</span></a><a href="#contact"><span class="roule" data-mot="Écrire">Écrire</span></a></nav>
 </header>
 
 <section id="ouverture">
@@ -231,6 +277,32 @@ h2{font-size:max(2.1rem,5vw);font-weight:500;line-height:1.1;letter-spacing:-.04
   </div>
 </section>
 
+<section class="pole" id="maison">
+  <div class="dedans">
+    <div class="tete">
+      <span class="mono vient">La maison</span>
+      <h2 class="vient">Ce qui ne se<br>négocie pas.</h2>
+    </div>
+    <div class="regles">
+      <div class="regle vient"><span class="n">01</span>
+        <p>Rien n'est affirmé qui n'ait été mesuré.
+        <span class="pourquoi">Un chiffre, une date, un état : s'il figure quelque part, il a été
+        relevé à la source. Ce qui n'a pas pu l'être n'est pas écrit.</span></p></div>
+      <div class="regle vient"><span class="n">02</span>
+        <p>Une application sort lorsqu'elle est finie, pas lorsqu'elle est prête.
+        <span class="pourquoi">Les corrections sont groupées en un lot, et un seul paquet en sort.
+        Rien n'est publié dans l'urgence pour rattraper autre chose.</span></p></div>
+      <div class="regle vient"><span class="n">03</span>
+        <p>Un défaut trouvé remonte à la base avant d'être corrigé ailleurs.
+        <span class="pourquoi">Toutes les applications partagent le même socle. Réparer une seule
+        fois, au bon endroit, évite que le même défaut reparaisse dans la suivante.</span></p></div>
+      <div class="regle vient"><span class="n">04</span>
+        <p>Ce qui est donné le reste.
+        <span class="pourquoi">Aucune fonction offerte n'est reprise plus tard. Aucune donnée ne
+        quitte l'appareil. Rien n'est demandé avant de jouer.</span></p></div>
+    </div>
+  </div>
+</section>
 <section class="pole" id="applications">
   <div class="dedans">
     <div class="tete">
@@ -364,4 +436,32 @@ document.body.classList.add('prete');
 const obs=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){
   setTimeout(()=>e.target.classList.add('la'),i*90);obs.unobserve(e.target);}}),{threshold:.14});
 document.querySelectorAll('.vient').forEach(n=>obs.observe(n));
+
+/* compteur : le chiffre roule, la barre se remplit */
+(()=>{
+ const c=document.getElementById('compteur'), num=c.querySelector('.num'),
+       bar=c.querySelector('.barre i'), ou=c.querySelector('.ou');
+ const secs=[...document.querySelectorAll('section')].filter(s=>s.id!=='mentions');
+ const noms={ouverture:'Fial Labs',maison:'La maison',applications:'Applications',
+             son:'Son',editions:'Éditions',commande:'Sur commande',contact:'Écrire'};
+ let actuel=-1;
+ const pose=(i)=>{
+   if(i===actuel) return; actuel=i;
+   c.classList.toggle('vu', i>0);
+   const t=String(i).padStart(2,'0');
+   const vieux=num.querySelector('span:not(.part)');
+   if(vieux){vieux.classList.add('part'); setTimeout(()=>vieux.remove(),520);}
+   const neuf=document.createElement('span'); neuf.textContent=t; neuf.className='arrive';
+   num.appendChild(neuf);
+   requestAnimationFrame(()=>requestAnimationFrame(()=>neuf.className=''));
+   bar.style.transform='scaleX('+(i/(secs.length-1)).toFixed(3)+')';
+   ou.textContent=noms[secs[i].id]||'';
+   document.querySelectorAll('nav a').forEach(a=>
+     a.classList.toggle('ici', a.getAttribute('href')==='#'+secs[i].id));
+ };
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{
+   if(e.isIntersecting) pose(secs.indexOf(e.target));});},
+   {threshold:0, rootMargin:'0px 0px -62% 0px'});
+ secs.forEach(s=>io.observe(s));
+})();
 </script></body></html>
