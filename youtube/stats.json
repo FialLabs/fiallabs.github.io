@@ -1,12 +1,12 @@
 {
-  "releve": "2026-12-27T13:30:12.859Z",
+  "releve": "2026-12-27T18:55:12.794Z",
   "chaines": [
     {
       "handle": "@LusoSoundStudio",
       "source": "page",
       "id": "UC2EM4i6mb1Gk1H7FtgS1QyQ",
       "titre": "Luso Sound Studio",
-      "vues": 12509,
+      "vues": 12712,
       "abonnes": 252,
       "videos": 10
     },
@@ -15,18 +15,18 @@
       "source": "page",
       "id": "UCz9MamrApXnJRbQDjSfV4rg",
       "titre": "Flare Sound Studio",
-      "vues": 445,
-      "abonnes": null,
-      "videos": null
+      "vues": 450,
+      "abonnes": 1,
+      "videos": 13
     },
     {
       "handle": "@cavraimenteulieu",
       "source": "page",
       "id": "UCmErFj4pChjf9PFIbW5dNTA",
       "titre": "Ça a vraiment eu lieu",
-      "vues": 7766,
+      "vues": 7903,
       "abonnes": 18,
-      "videos": 9
+      "videos": 10
     }
   ]
 }

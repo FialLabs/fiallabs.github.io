@@ -36,7 +36,7 @@
       "videos": 10
     },
     "2026-12-27": {
-      "vues": 12509,
+      "vues": 12712,
       "abonnes": 252,
       "videos": 10
     }
@@ -78,9 +78,9 @@
       "videos": 9
     },
     "2026-12-27": {
-      "vues": 7766,
+      "vues": 7903,
       "abonnes": 18,
-      "videos": 9
+      "videos": 10
     }
   },
   "@FlareSoundStudio": {
@@ -120,9 +120,9 @@
       "videos": null
     },
     "2026-12-27": {
-      "vues": 445,
-      "abonnes": null,
-      "videos": null
+      "vues": 450,
+      "abonnes": 1,
+      "videos": 13
     }
   }
 }
