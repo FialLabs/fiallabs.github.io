@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Des mots croisés sans définitions : comment ça se joue</title>
+<meta name="description" content="Une grille de mots croisés sans aucune définition : les lettres sont données, à vous de former les mots qui se croisent. Comment ça marche, et pourquoi ça change tout.">
+<link rel="canonical" href="https://fiallabs.github.io/lettrine/sans-definitions/">
+<link rel="icon" href="/vignettes/lettrine-icone.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css">
+<style>
+:root{
+  --fond:#15120E; --encre:#F0ECE4; --encre2:#9B948A; --sourd:#6E6960;
+  --or:#C8A75E; --filet:#2E2B27;
+  --t:cubic-bezier(0.215,0.61,0.355,1);
+  --marge:clamp(21px,3.2vw,42.7px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--fond);color:var(--encre);font-family:Inter,sans-serif;
+  font-weight:400;letter-spacing:-.01em;line-height:1.4;
+  -webkit-font-smoothing:antialiased}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.0975em;
+  text-transform:uppercase;color:var(--or)}
+header{display:flex;justify-content:space-between;align-items:center;
+  padding:22px var(--marge);border-bottom:1px solid var(--filet)}
+header a{color:var(--encre);text-decoration:none;font-size:13px;font-weight:500;
+  letter-spacing:-.02em}
+header .retour{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:400;
+  letter-spacing:.0975em;text-transform:uppercase;color:var(--encre2);
+  transition:color 200ms var(--t)}
+@media(hover:hover) and (pointer:fine){header .retour:hover{color:var(--encre)}}
+main{max-width:46rem;margin:0 auto;padding:clamp(48px,9vh,96px) var(--marge) 0}
+h1{font-size:clamp(2.05rem,5.2vw,3.3rem);font-weight:450;line-height:1.04;
+  letter-spacing:-.045em;margin-left:-.03em}
+.chapeau{font-size:clamp(1.02rem,1.5vw,1.22rem);line-height:1.5;letter-spacing:-.02em;
+  color:var(--encre2);margin-top:22px;max-width:30em}
+h2{font-size:clamp(1.3rem,2.5vw,1.72rem);font-weight:500;line-height:1.15;
+  letter-spacing:-.035em;margin:clamp(44px,6vh,68px) 0 0;
+  padding-top:clamp(28px,4vh,40px);border-top:1px solid var(--filet);position:relative}
+h2::before{content:"";position:absolute;top:-1px;left:0;width:44px;height:1px;
+  background:var(--or)}
+p{font-size:clamp(.96rem,1.1vw,1.05rem);line-height:1.72;color:var(--encre2);
+  margin-top:15px}
+p b,li b{color:var(--encre);font-weight:400}
+ul,ol{margin:15px 0 0 1.1em}
+li{font-size:clamp(.96rem,1.1vw,1.05rem);line-height:1.72;color:var(--encre2);
+  margin-top:9px;padding-left:.25em}
+li::marker{color:var(--sourd)}
+.encadre{margin-top:26px;padding:22px 24px;border:1px solid var(--filet);
+  border-radius:3px;background:rgba(200,167,94,.028)}
+.encadre .mono{display:block;margin-bottom:11px}
+.encadre p:first-of-type{margin-top:0}
+table{width:100%;border-collapse:collapse;margin-top:20px;font-size:.95rem}
+th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--filet);
+  color:var(--encre2);line-height:1.5}
+th{color:var(--encre);font-weight:500;font-size:.82rem;letter-spacing:.02em;
+  text-transform:uppercase;padding-bottom:9px}
+td:first-child{color:var(--encre);white-space:nowrap;padding-right:26px}
+.fin{margin:clamp(56px,8vh,90px) 0 0;padding:clamp(30px,4vh,42px) 0 clamp(60px,9vh,100px);
+  border-top:1px solid var(--filet)}
+.fin h2{margin:0;padding:0;border:none}
+.fin h2::before{display:none}
+.lien{display:inline-block;margin-top:24px;padding:13px 24px;border:1px solid var(--or);
+  border-radius:2px;color:var(--or);text-decoration:none;font-size:.92rem;
+  letter-spacing:-.01em;transition:background 200ms var(--t),color 200ms var(--t)}
+@media(hover:hover) and (pointer:fine){.lien:hover{background:var(--or);color:var(--fond)}}
+footer{border-top:1px solid var(--filet);padding:28px var(--marge);text-align:center}
+footer a{color:var(--sourd);text-decoration:none;font-size:12px}
+@media(hover:hover) and (pointer:fine){footer a:hover{color:var(--encre2)}}
+</style>
+</head>
+<body>
+<header>
+  <a href="/" class="retour">Fial&nbsp;Labs</a>
+  <a href="/lettrine/">Lettrine</a>
+</header>
+
+<main>
+  <span class="mono">Le genre</span>
+  <h1>Des mots croisés sans définitions</h1>
+  <p class="chapeau">Une grille de mots croisés ordinaire, mais vide de toute définition.
+  À la place, les lettres sont posées devant vous. Le travail n'est plus de deviner ce qu'un
+  auteur a voulu dire : il est de trouver ce qui tient debout.</p>
+
+  <h2>Comment ça se joue</h2>
+  <p>Vous avez une grille et un ensemble de lettres. Vous placez ces lettres pour former des mots
+  qui se croisent correctement, comme dans n'importe quelle grille de mots croisés. Il n'y a pas
+  de liste de définitions, pas de numéros à suivre, et rien à chercher ailleurs.</p>
+  <p>La contrainte vient de la grille elle-même : chaque lettre que vous posez appartient à deux
+  mots à la fois, l'un horizontal et l'autre vertical. C'est ce croisement qui dit si vous avez
+  raison, et c'est tout ce dont vous avez besoin.</p>
+
+  <h2>Ce que ça change par rapport aux mots croisés classiques</h2>
+  <table>
+    <tr><th>Mots croisés classiques</th><th>Sans définitions</th></tr>
+    <tr><td>On cherche ce que l'auteur a en tête</td><td>On cherche ce que la grille autorise</td></tr>
+    <tr><td>Une définition, une seule réponse</td><td>Plusieurs mots peuvent convenir</td></tr>
+    <tr><td>Bloqué, on reste bloqué</td><td>Bloqué, on essaie autre chose</td></tr>
+    <tr><td>Il faut des références</td><td>Il faut de l'observation</td></tr>
+  </table>
+  <p>Les définitions de mots croisés sont un art en soi, avec ses codes et ses jeux de mots.
+  Beaucoup de gens les adorent. Mais elles reposent sur un terrain commun avec l'auteur :
+  ses références, son époque, ses tournures. Sans définitions, ce terrain disparaît. Il ne reste
+  que la langue et la grille — et ça suffit.</p>
+
+  <h2>Plusieurs réponses justes</h2>
+  <p>C'est la différence la plus déroutante au début. Dans une grille classique, il y a une réponse
+  et une seule. Ici, <b>plusieurs mots différents peuvent remplir la même case correctement</b>.</p>
+  <p>Un bon jeu du genre doit donc accepter les mots auxquels son auteur n'avait pas pensé, tant
+  qu'ils sont corrects et qu'ils laissent la grille terminable. C'est plus difficile à programmer
+  qu'à décrire : il faut vérifier, à chaque mot posé, que la grille a encore une issue.</p>
+
+  <h2>Par où commencer une grille</h2>
+  <ul>
+    <li><b>Les mots courts d'abord.</b> Trois ou quatre lettres laissent peu de possibilités :
+    ils se verrouillent vite et fixent des croisements pour la suite.</li>
+    <li><b>Les lettres rares ensuite.</b> Un J, un K, un W ou un Z n'entrent que dans peu de mots.
+    Les placer tôt élimine beaucoup de fausses pistes.</li>
+    <li><b>Les terminaisons.</b> Une case de fin de mot vertical qui tombe sur une fin de mot
+    horizontal appelle souvent les mêmes lettres : E, S, T, R.</li>
+    <li><b>Les croisements saturés.</b> Une case traversée par deux mots longs est la plus
+    contrainte de la grille : si elle tombe, une grande partie tombe avec.</li>
+  </ul>
+
+  <div class="encadre">
+    <span class="mono">Une remarque sur la difficulté</span>
+    <p>Dans ce genre, la difficulté ne vient pas de la rareté des mots mais de la <b>densité des
+    croisements</b>. Une grille de vocabulaire simple mais très entrelacée est bien plus exigeante
+    qu'une grille au vocabulaire savant mais aérée. C'est pour cette raison qu'un niveau « facile »
+    n'y est pas une version appauvrie : c'est une autre géométrie.</p>
+  </div>
+
+  <h2>À qui ça s'adresse</h2>
+  <p>À quiconque aime manipuler les mots. Le genre demande de l'observation et de la patience
+  plutôt qu'un stock de références, ce qui le rend abordable très vite — sans pour autant devenir
+  facile, puisque la contrainte reste entière. Beaucoup de gens y entrent par curiosité et y
+  restent pour cette raison-là.</p>
+
+  <div class="fin">
+    <h2>Lettrine</h2>
+    <p>Lettrine est un jeu de ce genre : <b>une grille par jour et par niveau</b>, la même pour
+    tout le monde, puis autant de grilles libres que vous voulez. Trois niveaux, qui diffèrent
+    par le vocabulaire.</p>
+    <p>Tout mot correct est accepté, même s'il n'était pas celui prévu ; et si un mot rend la grille
+    impossible à terminer, le jeu le signale et vous laissez décider. Il fonctionne hors ligne,
+    sans compte, sans publicité imposée.</p>
+    <a class="lien" href="/lettrine/">Voir Lettrine</a>
+  </div>
+</main>
+
+<footer>
+  <a href="/">Fial Labs</a>
+</footer>
+</body></html>
