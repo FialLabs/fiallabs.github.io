@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Règles du FreeCell : comment jouer, et la règle que tout le monde cherche</title>
+<meta name="description" content="Les règles complètes du FreeCell : mise en place, déplacements autorisés, et la formule du déplacement multiple que les règles officielles n'expliquent jamais clairement.">
+<link rel="canonical" href="https://fiallabs.github.io/cellier/regles/">
+<link rel="icon" href="/vignettes/cellier-icone.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css">
+<style>
+:root{
+  --fond:#13100E; --encre:#F0ECE4; --encre2:#9B948A; --sourd:#6E6960;
+  --or:#C8A75E; --filet:#2E2B27;
+  --t:cubic-bezier(0.215,0.61,0.355,1);
+  --marge:clamp(21px,3.2vw,42.7px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--fond);color:var(--encre);font-family:Inter,sans-serif;
+  font-weight:400;letter-spacing:-.01em;line-height:1.4;
+  -webkit-font-smoothing:antialiased}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.0975em;
+  text-transform:uppercase;color:var(--or)}
+header{display:flex;justify-content:space-between;align-items:center;
+  padding:22px var(--marge);border-bottom:1px solid var(--filet)}
+header a{color:var(--encre);text-decoration:none;font-size:13px;font-weight:500;
+  letter-spacing:-.02em}
+header .retour{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:400;
+  letter-spacing:.0975em;text-transform:uppercase;color:var(--encre2);
+  transition:color 200ms var(--t)}
+@media(hover:hover) and (pointer:fine){header .retour:hover{color:var(--encre)}}
+main{max-width:46rem;margin:0 auto;padding:clamp(48px,9vh,96px) var(--marge) 0}
+h1{font-size:clamp(2.1rem,5.4vw,3.4rem);font-weight:450;line-height:1.02;
+  letter-spacing:-.045em;margin-left:-.03em}
+.chapeau{font-size:clamp(1.02rem,1.5vw,1.22rem);line-height:1.5;letter-spacing:-.02em;
+  color:var(--encre2);margin-top:22px;max-width:30em}
+h2{font-size:clamp(1.3rem,2.5vw,1.72rem);font-weight:500;line-height:1.15;
+  letter-spacing:-.035em;margin:clamp(44px,6vh,68px) 0 0;
+  padding-top:clamp(28px,4vh,40px);border-top:1px solid var(--filet);position:relative}
+h2::before{content:"";position:absolute;top:-1px;left:0;width:44px;height:1px;
+  background:var(--or)}
+h3{font-size:1.04rem;font-weight:500;letter-spacing:-.02em;margin:30px 0 0}
+p{font-size:clamp(.96rem,1.1vw,1.05rem);line-height:1.72;color:var(--encre2);
+  margin-top:15px}
+p b,li b{color:var(--encre);font-weight:400}
+ul,ol{margin:15px 0 0 1.1em}
+li{font-size:clamp(.96rem,1.1vw,1.05rem);line-height:1.72;color:var(--encre2);
+  margin-top:9px;padding-left:.25em}
+li::marker{color:var(--sourd)}
+.encadre{margin-top:26px;padding:22px 24px;border:1px solid var(--filet);
+  border-radius:3px;background:rgba(200,167,94,.028)}
+.encadre .mono{display:block;margin-bottom:11px}
+.encadre p:first-of-type{margin-top:0}
+.formule{font-family:'IBM Plex Mono',monospace;font-size:clamp(.88rem,1.3vw,1rem);
+  color:var(--encre);letter-spacing:0;margin-top:16px;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin-top:20px;font-size:.95rem}
+th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--filet);
+  color:var(--encre2);line-height:1.5}
+th{color:var(--encre);font-weight:500;font-size:.82rem;letter-spacing:.02em;
+  text-transform:uppercase;padding-bottom:9px}
+td:first-child{color:var(--encre);white-space:nowrap;padding-right:26px}
+.fin{margin:clamp(56px,8vh,90px) 0 0;padding:clamp(30px,4vh,42px) 0 clamp(60px,9vh,100px);
+  border-top:1px solid var(--filet)}
+.fin h2{margin:0;padding:0;border:none}
+.fin h2::before{display:none}
+.lien{display:inline-block;margin-top:24px;padding:13px 24px;border:1px solid var(--or);
+  border-radius:2px;color:var(--or);text-decoration:none;font-size:.92rem;
+  letter-spacing:-.01em;transition:background 200ms var(--t),color 200ms var(--t)}
+@media(hover:hover) and (pointer:fine){.lien:hover{background:var(--or);color:var(--fond)}}
+footer{border-top:1px solid var(--filet);padding:28px var(--marge);text-align:center}
+footer a{color:var(--sourd);text-decoration:none;font-size:12px}
+@media(hover:hover) and (pointer:fine){footer a:hover{color:var(--encre2)}}
+</style>
+</head>
+<body>
+<header>
+  <a href="/" class="retour">Fial&nbsp;Labs</a>
+  <a href="/cellier/">Cellier</a>
+</header>
+
+<main>
+  <span class="mono">Règles du jeu</span>
+  <h1>Les règles du FreeCell</h1>
+  <p class="chapeau">Le FreeCell se joue avec un jeu de 52 cartes, entièrement visible dès le départ.
+  Il n'y a rien de caché, donc rien à deviner : tout se décide par le raisonnement. Voici les règles
+  complètes, et surtout celle du déplacement multiple, que la plupart des explications laissent de côté.</p>
+
+  <h2>Le but</h2>
+  <p>Remonter les 52 cartes sur quatre piles, une par couleur, de l'As jusqu'au Roi.
+  Quand les quatre piles sont complètes, la partie est gagnée.</p>
+
+  <h2>La mise en place</h2>
+  <p>Le plateau comporte trois zones.</p>
+  <ul>
+    <li><b>Huit colonnes</b> au centre, où les 52 cartes sont distribuées faces visibles :
+    quatre colonnes de sept cartes, quatre de six.</li>
+    <li><b>Quatre cellules libres</b>, en haut à gauche. Chacune peut contenir une seule carte,
+    n'importe laquelle. Elles servent de place de dégagement.</li>
+    <li><b>Quatre piles de fondation</b>, en haut à droite, vides au départ. C'est là qu'on remonte
+    les cartes, une couleur par pile.</li>
+  </ul>
+
+  <h2>Les déplacements autorisés</h2>
+  <p>On ne déplace qu'<b>une seule carte à la fois</b>. Cette règle est le cœur du jeu : tout le reste
+  en découle.</p>
+  <h3>Dans les colonnes</h3>
+  <p>Une carte se pose sur une carte de <b>valeur immédiatement supérieure et de couleur opposée</b> :
+  un 7 rouge va sur un 8 noir, un valet noir sur une dame rouge. Seule la carte du bas de chaque
+  colonne est disponible.</p>
+  <h3>Vers une cellule libre</h3>
+  <p>N'importe quelle carte disponible peut aller dans une cellule libre vide. Elle y reste jusqu'à
+  ce qu'on la replace ailleurs. Une cellule occupée ne prend pas de seconde carte.</p>
+  <h3>Vers une fondation</h3>
+  <p>Les As montent dès qu'ils se libèrent, puis chaque carte de la même couleur dans l'ordre :
+  2, 3, 4, et ainsi de suite jusqu'au Roi. Une carte montée peut redescendre dans les colonnes si
+  la règle du rang et de la couleur le permet — mais c'est rarement une bonne idée.</p>
+  <h3>Dans une colonne vide</h3>
+  <p>Une colonne vidée accepte <b>n'importe quelle carte</b>, sans condition de rang ni de couleur.
+  Une colonne vide vaut donc bien plus qu'une cellule libre.</p>
+
+  <h2>Le déplacement multiple : la règle que personne n'explique</h2>
+  <p>Dans la plupart des versions informatiques, on peut faire glisser plusieurs cartes d'un coup.
+  Ce n'est pas une règle à part : le programme enchaîne simplement, pour vous, une série de
+  déplacements d'une seule carte en passant par les cellules libres. D'où une limite précise.</p>
+  <div class="encadre">
+    <span class="mono">Combien de cartes d'un seul geste</span>
+    <p class="formule">(cellules libres + 1) × 2<sup>colonnes vides</sup></p>
+    <p>Avec quatre cellules libres et aucune colonne vide : cinq cartes. Avec quatre cellules libres
+    et une colonne vide : dix. Avec deux cellules libres et deux colonnes vides : douze.</p>
+    <p>Si vous utilisez la colonne vide comme destination du déplacement, elle ne compte plus
+    dans le calcul : la limite retombe.</p>
+  </div>
+  <p>C'est l'explication de ce moment agaçant où le jeu refuse de déplacer une suite qui semble
+  parfaitement rangée : il n'y a pas assez de place pour la démonter et la remonter.</p>
+
+  <h2>Trois principes qui changent tout</h2>
+  <table>
+    <tr><th>Principe</th><th>Pourquoi</th></tr>
+    <tr><td>Garder des cellules libres</td><td>Chaque cellule occupée divise votre marge de manœuvre. Une cellule bloquée par une carte dont vous n'avez pas l'usage immédiat coûte cher pendant toute la partie.</td></tr>
+    <tr><td>Vider une colonne tôt</td><td>Une colonne vide vaut mieux que plusieurs cellules libres : elle accepte n'importe quelle carte et double la taille des déplacements.</td></tr>
+    <tr><td>Ne pas monter trop vite</td><td>Une carte envoyée en fondation ne sert plus à rien dans les colonnes. Un 5 gardé en bas d'une colonne peut accueillir un 4 et débloquer une suite.</td></tr>
+  </table>
+
+  <h2>Les As enterrés</h2>
+  <p>Un As coincé sous six cartes en début de partie est le cas qui décourage le plus.
+  Il n'y a pas de recette : il faut dégager la colonne carte par carte, en acceptant d'occuper
+  des cellules, et en libérant une autre colonne pour respirer. Commencer par la colonne la plus
+  courte donne souvent la première place.</p>
+
+  <h2>Toutes les donnes sont-elles gagnables ?</h2>
+  <p>Non, et c'est une idée reçue tenace. La grande majorité des donnes de FreeCell se gagnent —
+  c'est ce qui fait la réputation du jeu —, mais une petite minorité sont mathématiquement
+  impossibles. Dans la numérotation historique de Microsoft, la donne 11982 est l'exemple le plus
+  connu de donne insoluble.</p>
+  <p>C'est pour cette raison qu'un joueur bloqué ne sait jamais s'il a mal joué ou s'il est tombé
+  sur une donne perdue d'avance.</p>
+
+  <div class="fin">
+    <h2>Cellier</h2>
+    <p>Cellier est un FreeCell qui règle précisément ce doute : <b>chaque donne est résolue par le
+    jeu avant de vous être proposée</b>. Si elle vous est donnée, elle a une solution. Quand vous
+    bloquez, c'est le jeu qui est en cause, jamais le tirage.</p>
+    <p>Il fonctionne hors ligne, sans compte à créer, et n'impose aucune publicité pour jouer.</p>
+    <a class="lien" href="/cellier/">Voir Cellier</a>
+  </div>
+</main>
+
+<footer>
+  <a href="/">Fial Labs</a>
+</footer>
+</body></html>
